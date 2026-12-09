@@ -1,0 +1,45 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL;
+const repo = 'https://github.com/slowphase/slowphaseOS';
+---
+
+<Layout
+  title="slowphaseOS — suprlab"
+  description="Explore slowphaseOS, firmware for the M5Stack Cardputer ADV with an offline science toolkit, SSH, system diagnostics and signed recovery."
+>
+  <div class="wrap">
+    <header class="article-head">
+      <a class="eyebrow" href={`${base}#projects`}>SUPRLAB / SELECTED PROJECTS</a>
+      <h1>slowphaseOS</h1>
+      <p>A pocket computer, reimagined. Built on Bruce. Tailored for the ADV.</p>
+      <div class="project-links">
+        <a href={repo}>Repository</a>
+        <a href={`${repo}/releases`}>Releases</a>
+        <a href={`${repo}/blob/main/docs/INSTALL.md`}>Installation guide</a>
+      </div>
+    </header>
+    <img
+      class="article-image artwork"
+      src={`${base}projects/slowphaseos-hero.webp`}
+      alt="Illustrated Cardputer ADV running the violet slowphaseOS launcher"
+      width="1774"
+      height="887"
+    />
+    <article class="prose project-prose">
+      <h2>From the classroom to the workbench</h2>
+      <p>I built slowphaseOS to make the M5Stack Cardputer ADV more useful day to day. Lab started with the tools I reach for when teaching secondary science. It puts a stopwatch, a searchable periodic table, unit conversions and solvers for equations like Ohm’s law on a device that works offline.</p>
+      <p>Back at the workbench, I can connect to a server from the pocket SSH terminal, check available memory in Vitals and manage files from a browser through the WebUI. A customisable launcher keeps those tools easy to find on the small screen.</p>
+      <h2>A way back if an update fails</h2>
+      <p>slowboot lives in its own partition. It verifies signed updates and gives you a way to restore a signed known-good copy if an update fails.</p>
+      <p>slowphaseOS builds on <a href="https://github.com/BruceDevices/firmware">Bruce 1.17</a> and supports the M5Stack Cardputer ADV. The project is in pre-release. The <a href={`${repo}/blob/main/docs/INSTALL.md`}>installation guide</a> covers backing up the device, flashing the firmware and setting up recovery.</p>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .artwork {
+    height: auto;
+    max-height: none;
+  }
+</style>
