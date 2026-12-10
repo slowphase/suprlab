@@ -12,6 +12,7 @@ permissions:
 jobs:
   screenshots:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       ASTRO_TELEMETRY_DISABLED: 1
     steps:

@@ -25,6 +25,8 @@ try {
     await page.goto('http://127.0.0.1:4321/', { waitUntil: 'networkidle' });
     await page.evaluate(async () => {
       await document.fonts.ready;
+      // Lazy images below the fold never load on their own, so decode() would wait forever.
+      for (const image of document.images) image.loading = 'eager';
       await Promise.all([...document.images].map(image => image.decode()));
     });
     const cards = page.locator('.workbench-grid > .fm1');
