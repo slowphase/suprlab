@@ -27,52 +27,55 @@ const projects=posts.filter(p=>p.type==='post'&&p.tags.some(t=>t.slug==='project
     <article class="project-card fm1 fm1-mac"><a class="project-visual fm1-visual" href={`${base}projects/fm1-pocket-mac/`}><img src={`${base}projects/fm1-mac-hero.webp`} alt="FM-1 Pocket wordmark and firmware library tagline on purple, beside a large macOS player window with traffic lights and a narrow library window behind it" width="1520" height="800" loading="lazy"/></a><div class="project-content"><div class="project-meta"><span>MAC APP / MUSIC</span><span>APPLE SILICON</span></div><h3><a href={`${base}projects/fm1-pocket-mac/`}>FM-1 Pocket for macOS</a></h3><p>The same world of firmware, at home on your Mac. A native library, a dedicated player and offline listening for the instruments you keep coming back to.</p><div class="project-links"><a href="https://github.com/slowphase/fm1-pocket-mac/releases/latest">Download for macOS</a><a href={`${base}projects/fm1-pocket-mac/`}>Explore project</a></div></div></article>
     <article class="project-card classroom-card">
       <div class="project-content">
-        <div class="project-meta"><span>WEB APP / SCIENCE EDUCATION</span><span>OFFLINE READY</span></div>
+        <div class="project-meta"><span>WEB APP / SCIENCE</span><span>OFFLINE</span></div>
         <h3><a href="https://classroom.suprlab.net/">Classroom<span class="classroom-dot">.</span></a></h3>
         <div class="classroom-tagline">The science toolkit.</div>
-        <p>A growing collection of free, browser-based tools for secondary science. From graphing and data analysis to chemistry, physics and laboratory essentials.</p>
+        <p>A growing collection of free, browser-based tools for secondary science, from graphing and data analysis to chemistry, physics and lab essentials. No logins, no installs, and it works offline.</p>
         <div class="project-links"><a href="https://classroom.suprlab.net/">Open Classroom</a><a href="https://github.com/slowphase/classroom">Repository</a></div>
       </div>
       <a class="classroom-art" href="https://classroom.suprlab.net/" aria-label="Open Classroom, the science toolkit">
-        <svg viewBox="0 0 640 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated preview of Classroom in Midnight Blue, showing data and measurement and chemistry tools">
-          <rect width="640" height="315" fill="#0c151e"/>
-          <g font-family="Arial, sans-serif">
-            <text x="15" y="25" fill="#e8e8e8" font-size="14" font-weight="700">suprlab<tspan fill="#70c6ed">_</tspan></text>
-            <text x="625" y="25" text-anchor="end" fill="#9aafc1" font-size="10">Midnight Blue · Offline ready</text>
-            <path d="M0 35H640" stroke="#40586e"/>
-            <text x="15" y="70" fill="#e8e8e8" font-size="31" font-weight="700" letter-spacing="-1.4">Classroom<tspan fill="#70c6ed">.</tspan></text>
-            <text x="15" y="87" fill="#9aafc1" font-size="11">The science toolkit.</text>
-            <rect x="15" y="98" width="193" height="24" rx="4" fill="#101b26" stroke="#40586e"/>
-            <circle cx="25" cy="108" r="3" fill="none" stroke="#9aafc1"/><path d="m27 110 3 3" stroke="#9aafc1"/>
-            <text x="35" y="113" fill="#9aafc1" font-size="10">Find a tool…</text>
-            {[
-              {label:'Data & measurement',y:143,tools:[['Graph maker','Plot data and add a line','of best fit.','graph'],['Data analyser','Summarise measurements','and calculate uncertainty.','data'],['Scientific notation','Convert powers of ten','and round measurements.','notation'],['Unit converter','Convert measurements','and see the working.','convert']]},
-              {label:'Chemistry',y:230,tools:[['Equation balancer','Balance reactions and','check atom counts.','balance'],['Periodic table','Find elements, masses','and common ions.','table'],['Formula mass','Calculate formula mass','and molar mass.','mass'],['Ionic formula builder','Build neutral formulas','from ionic charges.','ions']]}
-            ].map(row => (
-              <g>
-                <text x="15" y={row.y} fill="#9aafc1" font-size="11" font-weight="700">{row.label}</text>
-                {row.tools.map(([name,line1,line2,kind],i)=>(
-                  <g transform={`translate(${15+i*154} ${row.y+7})`}>
-                    <rect width="148" height="67" rx="4" fill="#121f2b" stroke="#486078" stroke-width=".8"/>
-                    <g transform="translate(9 8)" stroke="#70c6ed" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-                      {kind==='graph' && <path d="M0 0V12H14M3 9l4-5 3 3 4-6"/>}
-                      {kind==='data' && <path d="M0 12H14M2 10V7M6 10V4M10 10V6M13 10V1M1 4l4-3 4 2 4-3"/>}
-                      {kind==='notation' && <path d="m1 5 6 6m0-6-6 6M10 4l2-2v6m2-5 3 0"/>}
-                      {kind==='convert' && <path d="M0 3h13l-3-3m3 3-3 3M13 10H0l3-3m-3 3 3 3"/>}
-                      {kind==='balance' && <path d="M0 3h13l-3-3M13 10H0l3 3"/>}
-                      {kind==='table' && <path d="M0 0h4v12H0zM4 4h4v8H4zM8 0h4v12H8zM0 8h12"/>}
-                      {kind==='mass' && <path d="M3 5h8l3 8H0zM5 5V3a2 2 0 0 1 4 0v2M5 9h4"/>}
-                      {kind==='ions' && <><circle cx="4" cy="6" r="4"/><circle cx="14" cy="6" r="4"/><path d="M2 6h4M4 4v4M12 6h4"/></>}
-                    </g>
-                    <text x="9" y="31" font-size="10" font-weight="700" fill="#e8e8e8">{name}</text>
-                    <text x="9" y="44" font-size="8.5" fill="#9aafc1">{line1}</text>
-                    <text x="9" y="54" font-size="8.5" fill="#9aafc1">{line2}</text>
-                  </g>
-                ))}
+        {[
+          {variant:'wide',width:624,height:234,columns:4},
+          {variant:'compact',width:312,height:400,columns:2}
+        ].map(({variant,width,height,columns}) => (
+          <svg class={`classroom-preview classroom-preview--${variant}`} viewBox={`0 0 ${width} ${height}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated Classroom tool grid with a search field, four data and measurement tools, and four chemistry tools">
+            <rect width={width} height={height} fill="#0c151e"/>
+            <g font-family="inherit">
+              <rect x="12" y="12" width={columns===4?300:288} height="34" rx="5" fill="#101b26" stroke="#40586e"/>
+              <g transform="translate(24 23)" fill="none" stroke="#9aafc1" stroke-width="1.5" stroke-linecap="round">
+                <circle cx="5" cy="5" r="4.5"/><path d="m8.5 8.5 4 4"/>
               </g>
-            ))}
-          </g>
-        </svg>
+              <text x="44" y="34" fill="#9aafc1" font-size="14">Find a tool…</text>
+              {[
+                {lines:['Graph maker'],kind:'graph'},
+                {lines:['Data analyser'],kind:'data'},
+                {lines:['Scientific','notation'],kind:'notation'},
+                {lines:['Unit converter'],kind:'convert'},
+                {lines:['Equation','balancer'],kind:'balance'},
+                {lines:['Periodic table'],kind:'table'},
+                {lines:['Formula mass'],kind:'mass'},
+                {lines:['Ionic formula','builder'],kind:'ions'}
+              ].map(({lines,kind},i)=>(
+                <g transform={`translate(${12+(i%columns)*((width-14)/columns)} ${58+Math.floor(i/columns)*83})`}>
+                  <rect width={(width-14)/columns-10} height="73" rx="5" fill="#121f2b" stroke="#486078"/>
+                  <g transform="translate(11 9) scale(1.65)" stroke="#70c6ed" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                    {kind==='graph' && <path d="M0 0V12H14M3 9l4-5 3 3 4-6"/>}
+                    {kind==='data' && <path d="M0 12H14M2 10V7M6 10V4M10 10V6M13 10V1M1 4l4-3 4 2 4-3"/>}
+                    {kind==='notation' && <path d="m1 5 6 6m0-6-6 6M10 4l2-2v6m2-5 3 0"/>}
+                    {kind==='convert' && <path d="M0 3h13l-3-3m3 3-3 3M13 10H0l3-3m-3 3 3 3"/>}
+                    {kind==='balance' && <path d="M0 3h13l-3-3M13 10H0l3 3"/>}
+                    {kind==='table' && <path d="M0 0h4v12H0zM4 4h4v8H4zM8 0h4v12H8zM0 8h12"/>}
+                    {kind==='mass' && <path d="M3 5h8l3 8H0zM5 5V3a2 2 0 0 1 4 0v2M5 9h4"/>}
+                    {kind==='ions' && <><circle cx="4" cy="6" r="4"/><circle cx="14" cy="6" r="4"/><path d="M2 6h4M4 4v4M12 6h4"/></>}
+                  </g>
+                  <text x="11" y={lines.length===1?50:43} font-size="14.5" font-weight="700" fill="#e8e8e8">
+                    {lines.map((line,j)=><tspan x="11" dy={j===0?0:17}>{line}</tspan>)}
+                  </text>
+                </g>
+              ))}
+            </g>
+          </svg>
+        ))}
       </a>
     </article>
   </div>
@@ -87,11 +90,22 @@ const projects=posts.filter(p=>p.type==='post'&&p.tags.some(t=>t.slug==='project
 .classroom-card .project-content h3 { margin-bottom: 4px; }
 .classroom-tagline { color: #a6b9c9; font-size: 16px; margin-bottom: 14px; }
 .classroom-card .project-content p { flex: none; margin-bottom: 22px; }
-.classroom-art { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 20px; background: #0c151e; border-left: 1px solid #40586e; overflow: hidden; }
-.classroom-art svg { display: block; width: 100%; height: auto; border: 1px solid #40586e; border-radius: 6px; transition: transform .3s; }
+.classroom-card .project-meta { flex-wrap: nowrap; }
+.classroom-card .project-meta span { white-space: nowrap; }
+.classroom-card .project-meta span:last-child { display: block; }
+.classroom-art { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 0; background: #0c151e; border-left: 1px solid #40586e; overflow: hidden; }
+.classroom-art svg { display: block; width: 100%; height: auto; font-family: inherit; transition: transform .3s; }
+.classroom-art .classroom-preview--compact { display: none; }
 .classroom-art:hover svg { transform: scale(1.015); }
 .classroom-art:focus-visible { outline-offset: -4px; }
-@media (max-width: 800px) { .classroom-art { padding: 12px; } }
-@media (max-width: 650px) { .workbench-grid > .classroom-card { grid-template-columns: minmax(0, 1fr); } .classroom-art { border-left: 0; border-top: 1px solid #40586e; padding: 12px; } }
+@media (max-width: 950px) {
+  .classroom-art .classroom-preview--wide { display: none; }
+  .classroom-art .classroom-preview--compact { display: block; max-width: 390px; }
+}
+@media (max-width: 650px) {
+  .workbench-grid > .classroom-card { grid-template-columns: minmax(0, 1fr); }
+  .classroom-art { grid-row: 1; border-left: 0; border-bottom: 1px solid #40586e; }
+  .classroom-card .project-content { grid-row: 2; }
+}
 @media (prefers-reduced-motion: reduce) { .classroom-art svg { transition: none; } .classroom-art:hover svg { transform: none; } }
 </style>
