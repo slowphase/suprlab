@@ -55,7 +55,7 @@ const projects=posts.filter(p=>p.type==='post'&&p.tags.some(t=>t.slug==='project
         </div>
       </div>
       <a class="feature-art fm1-art" href={`${base}projects/fm1-pocket-player/`} aria-label="Explore FM-1 Pocket">
-        <img src={`${base}projects/fm1-web-hero.webp`} alt="FM-1 Pocket wordmark and Turn the knobs tagline on teal, beside an enlarged orange flower visualiser and keyboard in a browser frame" width="1520" height="800" loading="lazy"/>
+        <img src={`${base}projects/fm1-feature-hero.webp`} alt="FM-1 Pocket wordmark beside a browser window with the orange flower visualiser and keyboard, overlapped by the macOS player window" width="1520" height="900" loading="lazy"/>
       </a>
     </article>
   </div>
@@ -82,8 +82,8 @@ const projects=posts.filter(p=>p.type==='post'&&p.tags.some(t=>t.slug==='project
 .classroom-card .project-content h3 { margin-bottom: 4px; }
 .classroom-tagline { color: #a6b9c9; font-size: 16px; margin-bottom: 14px; }
 .classroom-art { background: #0c151e; border-left-color: #40586e; }
-.fm1-art { background: #1d4b55; }
-.fm1-art img { object-position: center; }
+.fm1-art { background: #151f26; }
+.fm1-art img { object-fit: contain; object-position: center; }
 .fm1-versions { display: grid; gap: 14px; }
 .fm1-version { padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: #1b1b1b; }
 .fm1-version-name { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; }
@@ -94,14 +94,14 @@ const projects=posts.filter(p=>p.type==='post'&&p.tags.some(t=>t.slug==='project
 .fm1-version .project-links { gap: 20px; }
 @media (max-width: 950px) {
   .workbench-grid > .feature-flip { grid-template-columns: minmax(0, 1fr); }
-  .feature-flip .feature-art { grid-column: 1; grid-row: 1; aspect-ratio: 1.9; border: 0; border-bottom: 1px solid var(--line); }
+  .feature-flip .feature-art { grid-column: 1; grid-row: 1; aspect-ratio: 1520 / 900; border: 0; border-bottom: 1px solid var(--line); }
   .feature-flip .project-content { grid-column: 1; grid-row: 2; }
 }
 @media (max-width: 650px) {
   .workbench-grid > .feature-card, .workbench-grid > .feature-flip { grid-template-columns: minmax(0, 1fr); }
   .feature-art, .feature-flip .feature-art { grid-column: 1; grid-row: 1; border: 0; border-bottom: 1px solid var(--line); }
   .classroom-art { aspect-ratio: 5 / 4; border-bottom-color: #40586e; }
-  .fm1-art { aspect-ratio: 1.9; }
+  .fm1-art { aspect-ratio: 1520 / 900; }
   .feature-card .project-content, .feature-flip .project-content { grid-column: 1; grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .feature-art img { transition: none; } .feature-art:hover img { transform: none; } }

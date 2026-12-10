@@ -64,3 +64,41 @@ for (const variant of ['web', 'mac']) {
   }
   console.log(`${variant}: ${metadata.width}x${metadata.height}, ${(bytes / 1024).toFixed(1)} KiB`);
 }
+
+// Wide homepage feature card: both versions in one composition. Every edge fades to the
+// same base colour, so the card can show it with object-fit: contain at any aspect ratio.
+const featureBase = '#151f26';
+const macPlayer = `<g filter="url(#shadow)"><rect x="580" y="151" width="895" height="609" rx="14" fill="#1b1a1f"/></g>
+<g clip-path="url(#mac-frame)"><rect x="580" y="151" width="895" height="45" fill="#333335"/>${lights(605,174)}
+${text('FM-1 Pocket', 682, 181, 18)}${image('player', 580, 196, 895, 564, 'mac-frame')}</g>
+<rect x="581" y="152" width="893" height="607" rx="13" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>`;
+const featureCopy = text('BROWSER + MAC', 96, 214, 22, '#dfebeb') +
+  `<g>${text('FM-1', 96, 336, 112, '#f8f6f1', bold)}${text('Pocket', 96, 438, 112, '#f8f6f1', bold)}</g>` +
+  '<rect x="96" y="474" width="66" height="5" fill="#ff914f"/>' +
+  ['Turn the knobs', 'in your browser,', 'or on your Mac.'].map((line, index) => text(line, 96, 540 + index * 54, 44)).join('');
+const feature = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3040" height="1800" viewBox="0 0 1520 900">
+  <defs>
+    <radialGradient id="teal-glow"><stop stop-color="#2c7079"/><stop offset=".55" stop-color="#20535a" stop-opacity=".75"/><stop offset="1" stop-color="#20535a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="purple-glow"><stop stop-color="#8a5fae"/><stop offset=".5" stop-color="#5f4180" stop-opacity=".85"/><stop offset="1" stop-color="#563b70" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-opacity=".35"/></filter>
+    <clipPath id="web-frame"><rect x="592" y="53" width="880" height="694" rx="16"/></clipPath>
+    <clipPath id="flower-frame"><rect x="760" y="121" width="542" height="486" rx="12"/></clipPath>
+    <clipPath id="keys-frame"><rect x="612" y="614" width="840" height="112" rx="5"/></clipPath>
+    <clipPath id="mac-frame"><rect x="580" y="151" width="895" height="609" rx="14"/></clipPath>
+  </defs>
+  <rect width="1520" height="900" fill="${featureBase}"/>
+  <ellipse cx="560" cy="450" rx="560" ry="440" fill="url(#teal-glow)"/>
+  <ellipse cx="1170" cy="560" rx="340" ry="330" fill="url(#purple-glow)" opacity="1"/>
+  ${featureCopy}
+  <g transform="translate(540 120) scale(.7) translate(-592 -53)">${web}</g>
+  <g transform="translate(905 395) scale(.6) translate(-580 -151)">${macPlayer}</g>
+</svg>`;
+await writeFile(path.join(generated, 'feature.svg'), feature);
+const featureOutput = path.join(root, 'public/projects/fm1-feature-hero.webp');
+await sharp(Buffer.from(feature)).webp({ quality: 85, effort: 6 }).toFile(featureOutput);
+const featureMeta = await sharp(featureOutput).metadata();
+const featureBytes = (await stat(featureOutput)).size;
+if (featureMeta.width !== 3040 || featureMeta.height !== 1800 || featureBytes >= 220_000) {
+  throw new Error(`feature: unexpected output: ${featureMeta.width}x${featureMeta.height}, ${featureBytes} bytes`);
+}
+console.log(`feature: ${featureMeta.width}x${featureMeta.height}, ${(featureBytes / 1024).toFixed(1)} KiB`);
