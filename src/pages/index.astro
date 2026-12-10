@@ -11,7 +11,22 @@ const projects=posts.filter(p=>p.type==='post'&&p.tags.some(t=>t.slug==='project
 <section id="projects" class="wrap section">
   <div class="section-heading"><h2>On the <span class="accent-orange">workbench</span></h2><span class="mono">SELECTED PROJECTS</span></div>
   <div class="featured-grid workbench-grid">
-    <article class="project-card slot"><a class="project-visual slot-visual" href={`${base}projects/slot-advance/`}><img src={`${base}projects/slot-advance.webp`} alt="slot.advance firmware on an open Anbernic RG SP handheld" fetchpriority="high"/><span class="image-label">GBA, WITH INTENTION.</span></a><div class="project-content"><div class="project-meta"><span>FIRMWARE / RETRO GAMING</span><span>ANBERNIC RG SP</span></div><h3><a href={`${base}projects/slot-advance/`}>slot.advance</a></h3><p>A little more Game Boy. A little less friction. GBA-focused firmware with real hardware sleep, instant resume and saves that travel with you.</p><div class="project-links"><a href={`${base}projects/slot-advance/`}>Explore project</a><a href="https://github.com/slowphase/slot.advance">Repository</a></div></div></article>
+    <article class="project-card feature-card classroom-card">
+      <div class="project-content">
+        <div class="project-meta"><span>WEB APP / SCIENCE</span><span>OFFLINE</span></div>
+        <h3><a href="https://classroom.suprlab.net/">Classroom<span class="classroom-dot">.</span></a></h3>
+        <div class="classroom-tagline">The science toolkit.</div>
+        <p>A growing collection of free, browser-based tools for secondary science, from graphing and data analysis to chemistry, physics and lab essentials. No logins, no accounts, and it works offline.</p>
+        <div class="project-links"><a href="https://classroom.suprlab.net/">Open Classroom</a><a href="https://github.com/slowphase/classroom">Repository</a></div>
+      </div>
+      <a class="feature-art classroom-art" href="https://classroom.suprlab.net/" aria-label="Open Classroom, the science toolkit">
+        <picture>
+          <source media="(max-width: 950px)" srcset={`${base}projects/classroom-hero-mobile.svg`} width="600" height="480"/>
+          <img src={`${base}projects/classroom-hero.svg`} width="1280" height="560" fetchpriority="high" alt="Illustrated preview of Classroom: a graph with a line of best fit, a periodic table tile, a balanced chemical equation, a unit conversion and a conical flask"/>
+        </picture>
+      </a>
+    </article>
+    <article class="project-card slot"><a class="project-visual slot-visual" href={`${base}projects/slot-advance/`}><img src={`${base}projects/slot-advance.webp`} alt="slot.advance firmware on an open Anbernic RG SP handheld" loading="lazy"/><span class="image-label">GBA, WITH INTENTION.</span></a><div class="project-content"><div class="project-meta"><span>FIRMWARE / RETRO GAMING</span><span>ANBERNIC RG SP</span></div><h3><a href={`${base}projects/slot-advance/`}>slot.advance</a></h3><p>A little more Game Boy. A little less friction. GBA-focused firmware with real hardware sleep, instant resume and saves that travel with you.</p><div class="project-links"><a href={`${base}projects/slot-advance/`}>Explore project</a><a href="https://github.com/slowphase/slot.advance">Repository</a></div></div></article>
     <article class="project-card slowphaseos">
       <a class="project-visual" href={`${base}projects/slowphaseos/`}>
         <img src={`${base}projects/slowphaseos-hero.webp`} alt="Illustrated Cardputer ADV running the violet slowphaseOS launcher" width="1774" height="887" loading="lazy"/>
@@ -23,21 +38,24 @@ const projects=posts.filter(p=>p.type==='post'&&p.tags.some(t=>t.slug==='project
         <div class="project-links"><a href={`${base}projects/slowphaseos/`}>Explore project</a><a href="https://github.com/slowphase/slowphaseOS">Repository</a></div>
       </div>
     </article>
-    <article class="project-card fm1"><a class="project-visual fm1-visual" href={`${base}projects/fm1-pocket-player/`}><img src={`${base}projects/fm1-web-hero.webp`} alt="FM-1 Pocket wordmark and Turn the knobs tagline on teal, beside an enlarged orange flower visualiser and keyboard in a browser frame" width="1520" height="800" loading="lazy"/><span class="image-label">A SMALL BOX. A LOT OF SOUND.</span></a><div class="project-content"><div class="project-meta"><span>WEB AUDIO / MUSIC</span><span>IN YOUR BROWSER</span></div><h3><a href={`${base}projects/fm1-pocket-player/`}>FM-1 Pocket Player</a></h3><p>A playground for M-VAVE FM-1 community firmware. Browse the library, turn the knobs and make some noise, straight from your browser.</p><div class="project-links"><a href="https://slowphase.github.io/fm1-pocket-player/">Play in your browser</a><a href={`${base}projects/fm1-pocket-player/`}>Explore project</a></div></div></article>
-    <article class="project-card fm1 fm1-mac"><a class="project-visual fm1-visual" href={`${base}projects/fm1-pocket-mac/`}><img src={`${base}projects/fm1-mac-hero.webp`} alt="FM-1 Pocket wordmark and firmware library tagline on purple, beside a large macOS player window with traffic lights and a narrow library window behind it" width="1520" height="800" loading="lazy"/></a><div class="project-content"><div class="project-meta"><span>MAC APP / MUSIC</span><span>APPLE SILICON</span></div><h3><a href={`${base}projects/fm1-pocket-mac/`}>FM-1 Pocket for macOS</a></h3><p>The same world of firmware, at home on your Mac. A native library, a dedicated player and offline listening for the instruments you keep coming back to.</p><div class="project-links"><a href="https://github.com/slowphase/fm1-pocket-mac/releases/latest">Download for macOS</a><a href={`${base}projects/fm1-pocket-mac/`}>Explore project</a></div></div></article>
-    <article class="project-card classroom-card">
+    <article class="project-card feature-card feature-flip fm1">
       <div class="project-content">
-        <div class="project-meta"><span>WEB APP / SCIENCE</span><span>OFFLINE</span></div>
-        <h3><a href="https://classroom.suprlab.net/">Classroom<span class="classroom-dot">.</span></a></h3>
-        <div class="classroom-tagline">The science toolkit.</div>
-        <p>A growing collection of free, browser-based tools for secondary science, from graphing and data analysis to chemistry, physics and lab essentials. No logins, no installs, and it works offline.</p>
-        <div class="project-links"><a href="https://classroom.suprlab.net/">Open Classroom</a><a href="https://github.com/slowphase/classroom">Repository</a></div>
+        <div class="project-meta"><span>WEB AUDIO / MUSIC</span><span>BROWSER + MAC</span></div>
+        <h3><a href={`${base}projects/fm1-pocket-player/`}>FM-1 Pocket</a></h3>
+        <p>A playground for M-VAVE FM-1 community firmware. Browse the library, turn the knobs and make some noise, straight from your browser or at home on your Mac.</p>
+        <div class="fm1-versions">
+          <div class="fm1-version fm1-version-web">
+            <span class="fm1-version-name">In your browser</span>
+            <div class="project-links"><a href="https://slowphase.github.io/fm1-pocket-player/">Play now</a><a href={`${base}projects/fm1-pocket-player/`}>Project notes</a><a href="https://github.com/slowphase/fm1-pocket-player">Repository</a></div>
+          </div>
+          <div class="fm1-version fm1-version-mac">
+            <span class="fm1-version-name">On your Mac <span class="fm1-version-note">Apple Silicon</span></span>
+            <div class="project-links"><a href="https://github.com/slowphase/fm1-pocket-mac/releases/latest">Download</a><a href={`${base}projects/fm1-pocket-mac/`}>Project notes</a><a href="https://github.com/slowphase/fm1-pocket-mac">Repository</a></div>
+          </div>
+        </div>
       </div>
-      <a class="classroom-art" href="https://classroom.suprlab.net/" aria-label="Open Classroom, the science toolkit">
-        <picture>
-          <source media="(max-width: 950px)" srcset={`${base}projects/classroom-hero-mobile.svg`} width="600" height="480"/>
-          <img src={`${base}projects/classroom-hero.svg`} width="1280" height="560" loading="lazy" alt="Illustrated preview of Classroom: a graph with a line of best fit, a periodic table tile, a balanced chemical equation, a unit conversion and a conical flask"/>
-        </picture>
+      <a class="feature-art fm1-art" href={`${base}projects/fm1-pocket-player/`} aria-label="Explore FM-1 Pocket">
+        <img src={`${base}projects/fm1-web-hero.webp`} alt="FM-1 Pocket wordmark and Turn the knobs tagline on teal, beside an enlarged orange flower visualiser and keyboard in a browser frame" width="1520" height="800" loading="lazy"/>
       </a>
     </article>
   </div>
@@ -46,24 +64,45 @@ const projects=posts.filter(p=>p.type==='post'&&p.tags.some(t=>t.slug==='project
 <section class="wrap outro"><span class="cross">✳</span><p>Curiosity is the whole point.</p><span class="mono">AN INDEPENDENT WORK IN PROGRESS.</span></section></Layout>
 
 <style>
-.workbench-grid > .classroom-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: stretch; background: #202020; }
-.classroom-card .project-content { justify-content: center; }
+.workbench-grid > .feature-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: stretch; background: #202020; }
+.workbench-grid > .feature-flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+.feature-flip .feature-art { grid-column: 1; grid-row: 1; border-left: 0; border-right: 1px solid var(--line); }
+.feature-flip .project-content { grid-column: 2; grid-row: 1; }
+.feature-card .project-content { justify-content: center; }
+.feature-card .project-content p { flex: none; margin-bottom: 22px; }
+.feature-card .project-meta { flex-wrap: nowrap; }
+.feature-card .project-meta span { white-space: nowrap; }
+.feature-card .project-meta span:last-child { display: block; }
+.feature-art { display: block; position: relative; min-width: 0; min-height: 0; padding: 0; overflow: hidden; border-left: 1px solid var(--line); }
+.feature-art picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.feature-art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border: 0; transition: transform .3s; }
+.feature-art:hover img { transform: scale(1.015); }
+.feature-art:focus-visible { outline-offset: -4px; }
 .classroom-card .project-meta span:first-child, .classroom-dot { color: #70c6ed; }
 .classroom-card .project-content h3 { margin-bottom: 4px; }
 .classroom-tagline { color: #a6b9c9; font-size: 16px; margin-bottom: 14px; }
-.classroom-card .project-content p { flex: none; margin-bottom: 22px; }
-.classroom-card .project-meta { flex-wrap: nowrap; }
-.classroom-card .project-meta span { white-space: nowrap; }
-.classroom-card .project-meta span:last-child { display: block; }
-.classroom-art { display: block; position: relative; min-width: 0; min-height: 0; padding: 0; background: #0c151e; border-left: 1px solid #40586e; overflow: hidden; }
-.classroom-art picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.classroom-art img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; transition: transform .3s; }
-.classroom-art:hover img { transform: scale(1.015); }
-.classroom-art:focus-visible { outline-offset: -4px; }
-@media (max-width: 650px) {
-  .workbench-grid > .classroom-card { grid-template-columns: minmax(0, 1fr); }
-  .classroom-art { grid-row: 1; border-left: 0; border-bottom: 1px solid #40586e; aspect-ratio: 5 / 4; }
-  .classroom-card .project-content { grid-row: 2; }
+.classroom-art { background: #0c151e; border-left-color: #40586e; }
+.fm1-art { background: #1d4b55; }
+.fm1-art img { object-position: center; }
+.fm1-versions { display: grid; gap: 14px; }
+.fm1-version { padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: #1b1b1b; }
+.fm1-version-name { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; }
+.fm1-version-web .fm1-version-name { color: var(--accent); }
+.fm1-version-mac .fm1-version-name { color: #c4acf0; }
+.fm1-version-mac .project-links a:first-child { color: #c4acf0; }
+.fm1-version-note { color: var(--muted); font-size: 11px; letter-spacing: 1px; }
+.fm1-version .project-links { gap: 20px; }
+@media (max-width: 950px) {
+  .workbench-grid > .feature-flip { grid-template-columns: minmax(0, 1fr); }
+  .feature-flip .feature-art { grid-column: 1; grid-row: 1; aspect-ratio: 1.9; border: 0; border-bottom: 1px solid var(--line); }
+  .feature-flip .project-content { grid-column: 1; grid-row: 2; }
 }
-@media (prefers-reduced-motion: reduce) { .classroom-art img { transition: none; } .classroom-art:hover img { transform: none; } }
+@media (max-width: 650px) {
+  .workbench-grid > .feature-card, .workbench-grid > .feature-flip { grid-template-columns: minmax(0, 1fr); }
+  .feature-art, .feature-flip .feature-art { grid-column: 1; grid-row: 1; border: 0; border-bottom: 1px solid var(--line); }
+  .classroom-art { aspect-ratio: 5 / 4; border-bottom-color: #40586e; }
+  .fm1-art { aspect-ratio: 1.9; }
+  .feature-card .project-content, .feature-flip .project-content { grid-column: 1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .feature-art img { transition: none; } .feature-art:hover img { transform: none; } }
 </style>
