@@ -17,6 +17,7 @@ Outputs retain the original 1.9:1 aspect ratio at twice the original resolution,
 
 - `public/projects/fm1-web-hero.webp`
 - `public/projects/fm1-mac-hero.webp`
+- `public/projects/fm1-feature-hero.webp`: the wide homepage feature card. Both versions in one 1520 × 900 composition (exported at 3040 × 1800, under 220,000 bytes). Every edge fades to the same base colour (`#151f26`) as the card panel, so the homepage shows it with `object-fit: contain` and nothing is ever cropped.
 
 The web flower is enlarged about 1.6×; its library panel is omitted. The Mac player is enlarged about 1.5× and sits in front of an inset library strip, with no protruding side edges. Taglines use 48px at the 1520px design width: about 19px at a 608px laptop card and 11px at a 346px mobile card. UI labels and the URL are contextual details, not marketing copy.
 
