@@ -35,10 +35,10 @@ const projects=posts.filter(p=>p.type==='post'&&p.tags.some(t=>t.slug==='project
       </div>
       <a class="classroom-art" href="https://classroom.suprlab.net/" aria-label="Open Classroom, the science toolkit">
         {[
-          {variant:'wide',width:624,height:234,columns:4},
-          {variant:'compact',width:312,height:400,columns:2}
+          {variant:'wide',width:624,height:250,columns:4},
+          {variant:'compact',width:312,height:250,columns:2}
         ].map(({variant,width,height,columns}) => (
-          <svg class={`classroom-preview classroom-preview--${variant}`} viewBox={`0 0 ${width} ${height}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated Classroom tool grid with a search field, four data and measurement tools, and four chemistry tools">
+          <svg class={`classroom-preview classroom-preview--${variant}`} viewBox={`0 0 ${width} ${height}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={variant==='compact'?'Illustrated Classroom tool grid with a search field and four data and measurement tools':'Illustrated Classroom tool grid with a search field, four data and measurement tools, and four chemistry tools'}>
             <rect width={width} height={height} fill="#0c151e"/>
             <g font-family="inherit">
               <rect x="12" y="12" width={columns===4?300:288} height="34" rx="5" fill="#101b26" stroke="#40586e"/>
@@ -55,9 +55,9 @@ const projects=posts.filter(p=>p.type==='post'&&p.tags.some(t=>t.slug==='project
                 {lines:['Periodic table'],kind:'table'},
                 {lines:['Formula mass'],kind:'mass'},
                 {lines:['Ionic formula','builder'],kind:'ions'}
-              ].map(({lines,kind},i)=>(
-                <g transform={`translate(${12+(i%columns)*((width-14)/columns)} ${58+Math.floor(i/columns)*83})`}>
-                  <rect width={(width-14)/columns-10} height="73" rx="5" fill="#121f2b" stroke="#486078"/>
+              ].slice(0,variant==='compact'?4:8).map(({lines,kind},i)=>(
+                <g transform={`translate(${12+(i%columns)*((width-14)/columns)} ${58+Math.floor(i/columns)*96})`}>
+                  <rect width={(width-14)/columns-10} height="86" rx="5" fill="#121f2b" stroke="#486078"/>
                   <g transform="translate(11 9) scale(1.65)" stroke="#70c6ed" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
                     {kind==='graph' && <path d="M0 0V12H14M3 9l4-5 3 3 4-6"/>}
                     {kind==='data' && <path d="M0 12H14M2 10V7M6 10V4M10 10V6M13 10V1M1 4l4-3 4 2 4-3"/>}
@@ -68,7 +68,7 @@ const projects=posts.filter(p=>p.type==='post'&&p.tags.some(t=>t.slug==='project
                     {kind==='mass' && <path d="M3 5h8l3 8H0zM5 5V3a2 2 0 0 1 4 0v2M5 9h4"/>}
                     {kind==='ions' && <><circle cx="4" cy="6" r="4"/><circle cx="14" cy="6" r="4"/><path d="M2 6h4M4 4v4M12 6h4"/></>}
                   </g>
-                  <text x="11" y={lines.length===1?50:43} font-size="14.5" font-weight="700" fill="#e8e8e8">
+                  <text x="11" y={73-(lines.length-1)*17} font-size="14.5" font-weight="700" fill="#e8e8e8">
                     {lines.map((line,j)=><tspan x="11" dy={j===0?0:17}>{line}</tspan>)}
                   </text>
                 </g>
