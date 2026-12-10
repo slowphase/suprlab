@@ -4,7 +4,7 @@ An Astro portfolio for slowphase. This repository holds the suprlab Astro portfo
 
 ## Content
 
-- Two lead projects: slot.advance and FM-1 Pocket Player.
+- Workbench: Classroom as the wide feature card, slot.advance and slowphaseOS as a pair, then FM-1 Pocket as a wide card covering the browser player and the Mac app.
 - One bundle of four GitHub guides.
 - One bundle of two original Ghost project journals: AWTRIX and Endgame Switch Lite.
 - Only AWTRIX and Endgame Switch Lite are included from Ghost. All other articles and the old Ghost pages are excluded; About is a new portfolio introduction.
