@@ -1,0 +1,36 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  image?: string;
+  metadata?: string;
+}
+const { title, description, href, image, metadata = 'PROJECT JOURNAL' } = Astro.props;
+---
+<article class="archive-entry journal-entry">
+  <div>
+    <small class="journal-metadata">{metadata}</small>
+    <h2><a href={href}>{title}</a></h2>
+    <p>{description}</p>
+    <a class="journal-link" href={href}>Read the project journal →</a>
+  </div>
+  {image && <a class="journal-image" href={href} tabindex="-1" aria-hidden="true">
+    <img src={image} alt="" loading="lazy"/>
+  </a>}
+</article>
+<style>
+  .journal-entry { align-items: start; }
+  .journal-metadata {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--green);
+    font: 12px/1.5 var(--mono);
+    text-transform: uppercase;
+  }
+  .journal-entry h2 { margin: 0 0 10px; }
+  .journal-entry p { margin: 0 0 12px; }
+  .journal-link { color: var(--accent); font-size: 14px; line-height: 1.5; }
+  .journal-link:hover { color: var(--orange); }
+  @media (max-width: 560px) { .journal-image { display: none; } }
+</style>
