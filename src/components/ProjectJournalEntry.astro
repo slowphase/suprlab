@@ -5,32 +5,35 @@ interface Props {
   href: string;
   image?: string;
   metadata?: string;
+  tags?: string[];
 }
-const { title, description, href, image, metadata = 'PROJECT JOURNAL' } = Astro.props;
+const { title, description, href, image, metadata = 'PROJECT JOURNAL', tags = [] } = Astro.props;
 ---
-<article class="archive-entry journal-entry">
-  <div>
-    <small class="journal-metadata">{metadata}</small>
-    <h2><a href={href}>{title}</a></h2>
-    <p>{description}</p>
-    <a class="journal-link" href={href}>Read the project journal →</a>
-  </div>
-  {image && <a class="journal-image" href={href} tabindex="-1" aria-hidden="true">
-    <img src={image} alt="" loading="lazy"/>
-  </a>}
+<article class="journal-entry">
+  <a class="journal-card" href={href}>
+    {image && <div class="journal-image"><img src={image} alt="" loading="lazy"/></div>}
+    <div class="journal-content">
+      <small class="journal-metadata">{metadata}</small>
+      <h2>{title}</h2>
+      <p>{description}</p>
+      {tags.length > 0 && <ul class="journal-technologies" aria-label="Technologies">{tags.map(tag => <li>{tag}</li>)}</ul>}
+      <span class="journal-link">Read the project journal →</span>
+    </div>
+  </a>
 </article>
 <style>
-  .journal-entry { align-items: start; }
-  .journal-metadata {
-    display: block;
-    margin-bottom: 8px;
-    color: var(--green);
-    font: 12px/1.5 var(--mono);
-    text-transform: uppercase;
-  }
-  .journal-entry h2 { margin: 0 0 10px; }
-  .journal-entry p { margin: 0 0 12px; }
-  .journal-link { color: var(--accent); font-size: 14px; line-height: 1.5; }
-  .journal-link:hover { color: var(--orange); }
-  @media (max-width: 560px) { .journal-image { display: none; } }
+  .journal-entry { min-width: 0; }
+  .journal-card { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel); color: var(--text); }
+  .journal-card:hover { border-color: var(--accent); }
+  .journal-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .journal-image { aspect-ratio: 1.9; overflow: hidden; background: var(--bg); }
+  .journal-image img { width: 100%; height: 100%; object-fit: cover; }
+  .journal-content { display: flex; flex-direction: column; flex: 1; padding: 26px 28px; }
+  .journal-metadata { display: block; margin-bottom: 12px; color: var(--green); font: 12px/1.6 var(--mono); text-transform: uppercase; }
+  .journal-entry h2 { margin: 0 0 14px; font-size: clamp(24px, 2.1vw, 29px); line-height: 1.2; letter-spacing: -.6px; }
+  .journal-entry p { flex: 1; margin: 0 0 22px; color: var(--muted); font-size: 16px; }
+  .journal-technologies { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 0; margin: 0 0 22px; list-style: none; color: var(--muted); font: 11px/1.6 var(--mono); text-transform: uppercase; }
+  .journal-link { border-top: 1px solid var(--line); padding-top: 18px; color: var(--accent); font-size: 14px; line-height: 1.5; }
+  .journal-card:hover .journal-link { color: var(--orange); }
+  @media (max-width: 800px) { .journal-content { padding: 22px; } }
 </style>

@@ -8,18 +8,36 @@ const labels: Record<string, string> = {
   'turning-the-ulanzi-tc001-into-a-proper-ambient-display-with-awtrix': 'AWTRIX / AMBIENT DISPLAY',
   'endgame-switch-lite': 'SWITCH LITE / HARDWARE MODIFICATION',
 };
+const summaries: Record<string, string> = {
+  'turning-the-ulanzi-tc001-into-a-proper-ambient-display-with-awtrix': 'Turning a Ulanzi TC001 into an ambient LED display with AWTRIX, from flashing firmware to making the little screen useful day to day.',
+  'endgame-switch-lite': 'A Nintendo Switch Lite build with TMR joysticks and black buttons, with notes on the hardware changes and how its Picofly mod works.',
+};
+const technologies: Record<string, string[]> = {
+  'turning-the-ulanzi-tc001-into-a-proper-ambient-display-with-awtrix': ['ESP32', 'Python', 'AWTRIX'],
+  'endgame-switch-lite': ['Nintendo Switch Lite', 'TMR', 'Picofly'],
+};
 const entries = [
+  {
+    metadata: 'KINDLE / AMBIENT E-INK DASHBOARD',
+    title: 'Kindle Dashboard',
+    description: 'An unused Kindle displaying weather, an agenda, ENV readings and server health. Python renders the pages on a home server; a lightweight Kindle script manages the display.',
+    href: `${base}projects/kindle-dashboard/`,
+    image: `${base}projects/kindle-dashboard/card.webp`,
+    tags: ['Python', 'Pillow', 'Linux', 'E-ink'],
+  },
   {
     metadata: 'ENV. / ENVIRONMENTAL OBSERVATORY',
     title: env.title,
-    description: env.card,
+    description: 'Indoor sensors, an air purifier and regional observations brought together in a private environmental observatory, with live readings, interactive history and honest coverage.',
     href: `${base}projects/env/`,
     image: `${base}projects/env/dashboard-card.webp`,
+    tags: ['ESP32', 'Python', 'SQLite'],
   },
   ...posts.filter(p => p.type === 'post' && p.tags.some(t => t.slug === 'project-journal')).map(p => ({
     metadata: labels[p.slug],
     title: p.title,
-    description: `${p.excerpt}…`,
+    description: summaries[p.slug] || p.excerpt,
+    tags: technologies[p.slug] || [],
     href: `${base}${p.slug}/`,
     image: p.image ? `${base}${p.image.replace(/^\//, '')}` : undefined,
   })),
@@ -31,7 +49,12 @@ const entries = [
     <h1>The project journals.</h1>
     <p>Personal builds and experiments, with the details and notes that make them repeatable. What worked, what didn't, and how it all came together.</p>
   </section>
-  <section class="wrap archive-list">
+  <section class="wrap journals-grid">
     {entries.map(entry => <ProjectJournalEntry {...entry}/>)}
   </section>
 </Layout>
+
+<style>
+  .journals-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-bottom: 60px; }
+  @media (max-width: 700px) { .journals-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

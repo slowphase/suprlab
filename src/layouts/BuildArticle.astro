@@ -1,0 +1,23 @@
+---
+import Layout from './Layout.astro';
+const { title, description, guide = false } = Astro.props.frontmatter;
+const base = import.meta.env.BASE_URL;
+---
+<Layout title={`${title} | suprlab`} description={description}>
+  <div class="wrap">
+    <header class="article-head">
+      <a class="eyebrow" href={`${base}projects/`}>SUPRLAB / {guide ? 'BUILD GUIDES' : 'PROJECT JOURNALS'}</a>
+      <h1>{title}</h1>
+      <p class="mono">{guide ? 'BUILD GUIDE' : 'KINDLE / AMBIENT E-INK DASHBOARD'} · PYTHON / PILLOW / LINUX</p>
+    </header>
+    <article class="prose project-prose"><slot/></article>
+  </div>
+</Layout>
+<style>
+  .article-head { max-width: 940px; }
+  .article-head .mono { color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .prose :global(img) { width: 100%; height: auto; border-radius: 4px; }
+  .prose :global(.privacy-note) { color: var(--muted); font-size: 14px; }
+  .prose :global(blockquote) { font-size: 16px; }
+  .prose :global(pre) { max-width: 100%; }
+</style>
