@@ -1,0 +1,43 @@
+<figure class="architecture" aria-labelledby="architecture-title">
+  <h3 id="architecture-title">From measurements to history</h3>
+  <div class="sources">
+    <div class="pipeline">
+      <div class="node"><strong>ENV III</strong><span>SHT30 + QMP6988</span></div>
+      <div class="arrow">↓ I²C</div>
+      <div class="node"><strong>AtomS3 Lite</strong><span>10-second samples · minute averages<br/>Persistent queue · 48 hours</span><small>Network time + server clock fallback → device</small></div>
+      <div class="arrow">↓ Local Wi-Fi · batch uploads</div>
+      <div class="node"><strong>Python ingestion</strong><span>Validation + duplicate prevention</span></div>
+    </div>
+    <div class="pipeline">
+      <div class="collector-inputs">
+        <div class="node"><strong>Philips AC2220/10</strong><span>Indoor PM2.5 · local CoAP status</span></div>
+        <div class="node"><strong>BOM measured weather</strong><span>10-minute feed</span></div>
+        <div class="node"><strong>Queensland air quality</strong><span>Hourly observations</span></div>
+      </div>
+      <div class="arrow">↓ Each source → collectors</div>
+      <div class="node"><strong>Python collectors</strong><span>Purifier + weather + air quality</span></div>
+    </div>
+  </div>
+  <div class="arrow">↓ Ingestion + collectors → shared storage</div>
+  <div class="node storage"><strong>One SQLite database</strong><span>Observations + provenance</span></div>
+  <div class="arrow">↓</div>
+  <div class="node"><strong>Shared history engine</strong><span>Weighted aggregation · regional 60/40 estimate</span></div>
+  <div class="arrow">↓ Restricted read-only interface</div>
+  <div class="node dashboard"><strong>Private env. dashboard</strong><span>Live readings · history · CSV</span></div>
+  <figcaption>One collection and storage system combines indoor measurements with regional observations for the private dashboard.</figcaption>
+</figure>
+<style>
+  .architecture{padding:26px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+  .architecture h3{margin:0 0 24px;font-size:23px;color:var(--text)}
+  .sources{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .pipeline{display:flex;flex-direction:column}.pipeline .node:last-child{margin-top:auto}
+  .collector-inputs{display:grid;gap:8px}
+  .node{padding:16px;border:1px solid #46505a;border-radius:4px;text-align:center;background:var(--bg)}
+  .node strong{display:block;font:500 17px 'Space Grotesk',sans-serif;color:var(--accent)}
+  .node span,.node small{display:block;font-size:13px;line-height:1.65;color:var(--muted);margin-top:6px}
+  .node small{border-top:1px dashed var(--line);padding-top:8px;font-size:12px}
+  .arrow{text-align:center;font:12px/1.6 var(--mono);color:var(--muted);padding:10px 0}
+  .storage{border-color:var(--yellow)}.storage strong{color:var(--yellow)}.dashboard{border-color:var(--green)}.dashboard strong{color:var(--green)}
+  figcaption{margin-top:22px}
+  @media(max-width:560px){.architecture{padding:18px 14px}.sources{grid-template-columns:1fr;gap:24px}.pipeline+.pipeline{border-top:1px dashed var(--line);padding-top:24px}.node{padding:14px}.architecture h3{font-size:21px}}
+</style>
