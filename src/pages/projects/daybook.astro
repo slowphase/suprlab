@@ -1,0 +1,99 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL;
+const repo = 'https://github.com/slowphase/daybook';
+const screenshots = `${base}projects/daybook/`;
+const description = 'Daybook is a free, open-source, self-hosted teacher planner combining lesson planning, timetables, markbooks and seating plans in one workspace.';
+---
+
+<Layout title="daybook. — suprlab" description={description}>
+  <div class="wrap">
+    <header class="article-head daybook-head">
+      <a class="eyebrow" href={`${base}#projects`}>SUPRLAB / SELECTED PROJECTS</a>
+      <h1>daybook<span class="daybook-dot">.</span></h1>
+      <p>Your teaching day, organised.</p>
+      <div class="project-links">
+        <a href={`${repo}/releases/latest`}>Latest release</a>
+        <a href={repo}>Repository</a>
+        <a href={`${repo}/blob/main/INSTALL.md`}>Installation guide</a>
+      </div>
+    </header>
+    <article class="prose project-prose daybook-prose">
+      <div class="daybook-copy">
+        <h2>Why I built Daybook</h2>
+        <p>Teaching generates a surprising amount of admin. Between lesson plans, timetables, markbooks and seating plans, it is easy to end up with pieces of the same teaching day scattered across different tools.</p>
+        <p>I built Daybook to give those things a single home. It's a free, open-source, self-hosted planner designed around the way a teacher actually moves through the day: open a lesson, see what you've planned, then jump straight to the class, its marks or the seating plan for that room.</p>
+        <h2>From timetable to classroom</h2>
+        <p>Plan lessons in daily and weekly views, keep a scratchpad and weekly tasks close at hand, and set up the teaching cycle your school actually uses. Daybook supports one-week, A/B and longer cycles, custom bell times and individual lesson rescheduling without losing your notes.</p>
+      </div>
+      <div class="daybook-screens">
+        <figure>
+          <a href={`${screenshots}planner.png`} aria-label="Open full-size Planner screenshot">
+            <img src={`${screenshots}planner.png`} width="1440" height="1080" alt="Daily Daybook planner with lesson notes, weekly tasks and a scratchpad" loading="lazy" />
+          </a>
+          <figcaption><strong>Lesson planner.</strong> Today's lessons, notes and weekly tasks together.</figcaption>
+        </figure>
+        <figure>
+          <a href={`${screenshots}timetable.png`} aria-label="Open full-size Timetable screenshot">
+            <img src={`${screenshots}timetable.png`} width="1440" height="1080" alt="Colour-coded weekly timetable with class names, room numbers and different bell times" loading="lazy" />
+          </a>
+          <figcaption><strong>Timetable.</strong> Custom teaching cycles, rooms and bell times.</figcaption>
+        </figure>
+      </div>
+      <div class="daybook-copy">
+        <h2>Beyond the lesson planner</h2>
+        <p>Each class has its own roster, markbook and seating plans. Group related marks, grades and feedback, preserve reporting snapshots, and export results to CSV or XLSX. Build room layouts once, drag students into seats, lock placements or randomise them, and keep separate plans for different rooms.</p>
+        <p>At the end of the academic year, start afresh while keeping historical teaching records and selectively reusing the structures you need.</p>
+      </div>
+      <div class="daybook-screens">
+        <figure>
+          <a href={`${screenshots}markbook.png`} aria-label="Open full-size Markbook screenshot">
+            <img src={`${screenshots}markbook.png`} width="1440" height="1080" alt="Markbook showing fictional Year 8 science students and grouped assessment columns" loading="lazy" />
+          </a>
+          <figcaption><strong>Markbook.</strong> Assessments, grades, feedback and reporting snapshots.</figcaption>
+        </figure>
+        <figure>
+          <a href={`${screenshots}seating.png`} aria-label="Open full-size Seating plans screenshot">
+            <img src={`${screenshots}seating.png`} width="1440" height="1080" alt="Seating plan showing fictional students placed at desks in a science laboratory" loading="lazy" />
+          </a>
+          <figcaption><strong>Seating plans.</strong> Reusable room layouts and class-specific plans.</figcaption>
+        </figure>
+      </div>
+      <div class="daybook-copy">
+        <p class="daybook-note">All screenshots use fictional teaching data. Select any screenshot to view it at full resolution.</p>
+        <h2>Your server, your data</h2>
+        <p>Daybook is released under the MIT licence. It uses a React and TypeScript interface, a FastAPI backend and separate SQLite teaching databases. There is no subscription or required cloud provider: you choose where it runs and how you manage access, storage and recovery.</p>
+        <p>Teacher workspaces are separate, and the project supports encrypted backups and recovery. Self-hosting also means taking responsibility for securing the server, testing restores and complying with your school's requirements for student information.</p>
+        <h2>Getting started</h2>
+        <p><a href={`${repo}/releases/latest`}>Daybook v1.0.0</a> is the first stable self-hosted source release. It runs on Linux amd64 with Docker Compose and an HTTPS reverse proxy. The interface offers six colour schemes, light and dark modes, and responsive tablet-sized layouts.</p>
+        <p>Editing requires a connection to your server. Physical iPad, Apple Pencil and classroom workflow checks are planned for January 2027; native Excel checks currently cover the en-AU locale.</p>
+        <p>Start with the <a href={`${repo}/blob/main/INSTALL.md`}>installation guide</a>, read the <a href={`${repo}/blob/main/SECURITY.md`}>security guidance</a>, and set up <a href={`${repo}/blob/main/BACKUP.md`}>backups and recovery</a> before adding real student information.</p>
+        <div class="project-links daybook-end-links">
+          <a href={repo}>View on GitHub</a>
+          <a href={`${repo}/releases/latest`}>Latest release</a>
+          <a href={`${repo}/blob/main/INSTALL.md`}>Installation guide</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .daybook-dot { color: #67c5b7; }
+  .daybook-head .project-links a:first-child, .daybook-end-links a:first-child { color: #67c5b7; }
+  .daybook-prose { max-width: none; }
+  .daybook-copy { max-width: 760px; margin-inline: auto; }
+  .daybook-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 30px 0 34px; }
+  .daybook-screens figure { margin: 0; min-width: 0; }
+  .daybook-screens figure a { display: block; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .daybook-screens figure a:hover { border-color: #67c5b7; }
+  .daybook-screens img { margin: 0; width: 100%; height: auto; }
+  .daybook-screens figcaption { margin-top: 10px; line-height: 1.55; }
+  .daybook-screens figcaption strong { color: var(--text); }
+  .daybook-note { font-size: 14px; color: var(--muted) !important; }
+  .daybook-end-links { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 22px; }
+  .daybook-end-links a { text-decoration: none; }
+  @media(max-width: 760px) {
+    .daybook-screens { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  }
+</style>

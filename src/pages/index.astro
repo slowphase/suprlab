@@ -24,6 +24,18 @@ const base=import.meta.env.BASE_URL;
         </picture>
       </a>
     </article>
+    <article class="project-card feature-card feature-flip daybook-card">
+      <div class="project-content">
+        <div class="project-meta"><span>WEB APP / EDUCATION</span><span>SELF-HOSTED</span></div>
+        <h3><a href={`${base}projects/daybook/`}>daybook<span class="daybook-dot">.</span></a></h3>
+        <div class="daybook-tagline">Your teaching day, organised.</div>
+        <p>A free, open-source teacher planner that brings lesson planning, timetables, markbooks and seating plans together in one self-hosted workspace. Built by a teacher, for teachers.</p>
+        <div class="project-links"><a href={`${base}projects/daybook/`}>Explore project</a><a href="https://github.com/slowphase/daybook">Repository</a></div>
+      </div>
+      <a class="feature-art daybook-art" href={`${base}projects/daybook/`} aria-label="Explore Daybook, the self-hosted teacher planner">
+        <img src={`${base}projects/daybook/daybook-hero.webp`} width="2061" height="763" alt="Daybook wordmark alongside an open planner, markbook and seating diagram in teal and cream" loading="lazy"/>
+      </a>
+    </article>
     <article class="project-card slot"><a class="project-visual slot-visual" href={`${base}projects/slot-advance/`}><img src={`${base}projects/slot-advance.webp`} alt="slot.advance firmware on an open Anbernic RG SP handheld" loading="lazy"/><span class="image-label">GBA, WITH INTENTION.</span></a><div class="project-content"><div class="project-meta"><span>FIRMWARE / RETRO GAMING</span><span>ANBERNIC RG SP</span></div><h3><a href={`${base}projects/slot-advance/`}>slot.advance</a></h3><p>A little more Game Boy. A little less friction. GBA-focused firmware with real hardware sleep, instant resume and saves that travel with you.</p><div class="project-links"><a href={`${base}projects/slot-advance/`}>Explore project</a><a href="https://github.com/slowphase/slot.advance">Repository</a></div></div></article>
     <article class="project-card slowphaseos">
       <a class="project-visual" href={`${base}projects/slowphaseos/`}>
@@ -80,6 +92,12 @@ const base=import.meta.env.BASE_URL;
 .classroom-card .project-content h3 { margin-bottom: 4px; }
 .classroom-tagline { color: #a6b9c9; font-size: 16px; margin-bottom: 14px; }
 .classroom-art { background: #0c151e; border-left-color: #40586e; }
+.daybook-card .project-meta span:first-child, .daybook-dot { color: #67c5b7; }
+.daybook-card .project-content h3 { margin-bottom: 4px; }
+.daybook-tagline { color: #a7bfb9; font-size: 16px; margin-bottom: 14px; }
+.daybook-card .project-links a:first-child { color: #67c5b7; }
+.daybook-art { background: #132022; border-right-color: #304541; }
+.daybook-art img { object-fit: contain; object-position: center; }
 .fm1-art { background: #151f26; }
 .fm1-art img { object-fit: contain; object-position: center; }
 .fm1-versions { display: grid; gap: 14px; }
@@ -94,6 +112,7 @@ const base=import.meta.env.BASE_URL;
   .workbench-grid > .feature-flip { grid-template-columns: minmax(0, 1fr); }
   .feature-flip .feature-art { grid-column: 1; grid-row: 1; aspect-ratio: 1520 / 900; border: 0; border-bottom: 1px solid var(--line); }
   .feature-flip .project-content { grid-column: 1; grid-row: 2; }
+  .daybook-card .daybook-art { aspect-ratio: 2061 / 763; border-bottom-color: #304541; }
 }
 @media (max-width: 650px) {
   .workbench-grid > .feature-card, .workbench-grid > .feature-flip { grid-template-columns: minmax(0, 1fr); }
@@ -104,3 +123,4 @@ const base=import.meta.env.BASE_URL;
 }
 @media (prefers-reduced-motion: reduce) { .feature-art img { transition: none; } .feature-art:hover img { transform: none; } }
 </style>
+
