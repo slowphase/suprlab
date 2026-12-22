@@ -1,0 +1,85 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL;
+const description = 'Building a personal meeting recorder with the M5Stack Cardputer ADV, slowphaseOS, iPhone Voice Memos and a private, self-hosted recording library.';
+---
+<Layout title="Building a personal AI meeting recorder — minutes. — suprlab" description={description}>
+<div class="wrap">
+<header class="article-head">
+ <a class="eyebrow" href={`${base}projects/`}>SUPRLAB / PROJECT JOURNALS</a>
+ <h1>Building a personal AI meeting recorder</h1>
+ <p class="mono">Project Journal · minutes.</p>
+</header>
+<article class="prose project-prose">
+<p>I wanted a way to capture meetings without spending the entire conversation taking notes. Dedicated AI recording devices already exist, but I was interested in building something around hardware I could program myself, a server I already owned and a workflow I could control.</p>
+<p>The result is <strong>minutes.</strong>, a personal recording library that turns conversations into searchable transcripts, summaries, decisions and action items.</p>
+<h2>Starting with the Cardputer</h2>
+<p>The M5Stack Cardputer ADV already has a microphone, speaker, keyboard, display and microSD slot. As part of rebuilding slowphaseOS into a more focused daily-driver firmware, I added a dedicated recording application.</p>
+<figure class="minutes-figure"><a href={`${base}projects/minutes/cardputer.webp`}><img src={`${base}projects/minutes/cardputer.webp`} width="1448" height="1086" alt="White Cardputer ADV showing the Recorder's purple New recording selection and meeting library." /></a><figcaption>The Recorder app on the M5Stack Cardputer ADV.</figcaption></figure>
+<p>Recordings are stored locally and can be uploaded over Wi-Fi when a connection becomes available. Interrupted transfers can resume, and the original recordings remain on the device until I choose to delete them. The recorder doesn't need an internet connection to capture audio.</p>
+<p>An iPhone Shortcut also allows recordings from Voice Memos to be shared directly with minutes. Both devices feed into the same recording library.</p>
+<h2>Finding the right processing engine</h2>
+<p>My original intention was to process everything locally on Blackbox, my home Linux server. I tested several Whisper models and speaker diarisation engines under resource limits to avoid interfering with existing services. While local processing was technically feasible, transcription accuracy on challenging multi-speaker recordings wasn't quite where I wanted it to be.</p>
+<p>After comparing hosted alternatives, I settled on ElevenLabs Scribe v3 for transcription and Claude Haiku 5.5 for meeting analysis. The application handles storage, orchestration and presentation on my server, while external AI services handle the computationally demanding stages.</p>
+<h2>From recording to notes</h2>
+<p>Once a recording is uploaded, I can initiate processing from the web interface. minutes. produces speaker-labelled transcripts, summaries, decisions, unresolved proposals and action items with owners and deadlines where stated.</p>
+<p>Speaker names can be corrected, incorrectly separated speakers can be merged, and individual transcript passages can be edited. The original audio remains available throughout.</p>
+<p>The important distinction is between what was discussed and what was actually agreed.</p>
+<h2>A digital notebook</h2>
+<p>I wanted the application to feel more like a notebook than an administrative dashboard. The meeting notes take centre stage, supported by separate transcript and recording views. Midnight-blue surfaces, restrained sage-green accents and familiar suprlab_ typography give the interface its own identity.</p>
+
+<figure class="notes-example">
+<div class="minutes-note-example" role="img" aria-label="Illustrative minutes interface showing a fictional project delivery meeting with an executive summary, decisions and assigned actions.">
+ <div class="notes-meta">20 Dec 2026 · imported · 18m 42s</div>
+ <div class="notes-title">Project delivery catch-up</div>
+ <div class="notes-audio"><div class="notes-play">▷</div><div class="notes-wave"><b style="height:4px"></b><b style="height:18px"></b><b style="height:16px"></b><b style="height:16px"></b><b style="height:4px"></b><b style="height:8px"></b><b style="height:16px"></b><b style="height:10px"></b><b style="height:4px"></b><b style="height:12px"></b><b style="height:16px"></b><b style="height:4px"></b><b style="height:5px"></b><b style="height:15px"></b><b style="height:18px"></b><b style="height:18px"></b><b style="height:18px"></b><b style="height:4px"></b><b style="height:14px"></b><b style="height:8px"></b><b style="height:4px"></b><b style="height:4px"></b><b style="height:4px"></b><b style="height:8px"></b><b style="height:14px"></b><b style="height:4px"></b><b style="height:10px"></b><b style="height:10px"></b><b style="height:17px"></b><b style="height:7px"></b><b style="height:13px"></b><b style="height:12px"></b><b style="height:8px"></b><b style="height:4px"></b><b style="height:4px"></b><b style="height:10px"></b><b style="height:12px"></b><b style="height:8px"></b><b style="height:4px"></b><b style="height:14px"></b><b style="height:16px"></b><b style="height:18px"></b><b style="height:4px"></b><b style="height:8px"></b><b style="height:4px"></b><b style="height:7px"></b><b style="height:9px"></b><b style="height:14px"></b><b style="height:6px"></b><b style="height:14px"></b><b style="height:11px"></b><b style="height:4px"></b><b style="height:6px"></b><b style="height:4px"></b><b style="height:12px"></b><b style="height:4px"></b><b style="height:10px"></b><b style="height:8px"></b><b style="height:16px"></b><b style="height:4px"></b><b style="height:6px"></b><b style="height:15px"></b><b style="height:13px"></b><b style="height:11px"></b><b style="height:12px"></b><b style="height:16px"></b><b style="height:4px"></b><b style="height:13px"></b><b style="height:4px"></b><b style="height:8px"></b><b style="height:12px"></b><b style="height:16px"></b><b style="height:12px"></b><b style="height:6px"></b><b style="height:16px"></b><b style="height:4px"></b><b style="height:4px"></b><b style="height:4px"></b><b style="height:9px"></b><b style="height:19px"></b><b style="height:10px"></b><b style="height:10px"></b><b style="height:10px"></b><b style="height:9px"></b><b style="height:15px"></b><b style="height:4px"></b><b style="height:4px"></b><b style="height:4px"></b><b style="height:4px"></b><b style="height:12px"></b><b style="height:18px"></b><b style="height:12px"></b><b style="height:8px"></b><b style="height:4px"></b><b style="height:13px"></b><b style="height:19px"></b><b style="height:9px"></b><b style="height:12px"></b><b style="height:8px"></b><b style="height:4px"></b><b style="height:15px"></b><b style="height:17px"></b><b style="height:4px"></b><b style="height:16px"></b></div><span>18:42</span></div>
+ <div class="notes-tabs"><strong>Notes</strong><span>Transcript</span><span>Recording</span></div>
+ <div class="notes-inner">
+  <div class="notes-section"><h3>Executive summary</h3><p>The team agreed to keep the planned launch date and update the delivery checklist. A proposed change to the reporting format remains under discussion.</p></div>
+  <div class="notes-section"><h3>Decisions</h3><div class="notes-task"><span>Retain the planned launch date.</span><span class="notes-time">04:16</span></div></div>
+  <div class="notes-section"><h3>Action items</h3>
+   <div class="notes-task"><span class="notes-check"></span><div>Send the revised delivery schedule.<div class="notes-owner">Alex · By Thursday</div></div><span class="notes-time">06:24</span></div>
+   <div class="notes-task"><span class="notes-check"></span><div>Confirm the supplier delivery date.<div class="notes-owner">Morgan · By Friday</div></div><span class="notes-time">10:52</span></div>
+  </div>
+ </div>
+</div>
+<figcaption>Illustrative meeting notes using entirely fictional data.</figcaption>
+</figure>
+<p>Timestamp-linked evidence makes it possible to return directly to an important moment rather than relying entirely on an AI-generated interpretation. The notes are editable, and transcription and analysis can be run independently.</p>
+<h2>Keeping it personal</h2>
+<p>minutes. runs privately on Blackbox using React, TypeScript, FastAPI and SQLite. Access is authenticated, recordings are stored on my server, and nightly encrypted backups protect the library.</p>
+<p>External processing is initiated explicitly and costs approximately A$0.33 per recorded hour, based on initial testing. The audio goes to the transcription provider, while only the transcript is needed for the subsequent analysis.</p>
+<p>This is a personal project rather than a public service. There is no intention at present to offer accounts or subscriptions.</p>
+<h2>Final thoughts</h2>
+<p>The interesting part of this project wasn't simply getting AI to summarise a recording. It was bringing hardware, audio capture, reliable uploads, transcription and a genuinely pleasant reading experience together.</p>
+<p>Sometimes the most useful little machines are the ones that help us pay more attention to the conversation happening around us.</p>
+<p class="back-link"><a href={`${base}projects/`}>← All project journals</a></p>
+</article></div>
+</Layout>
+
+<style>
+.article-head{max-width:900px}.article-head>.mono{color:var(--muted);font-size:13px}
+.minutes-figure img{width:100%;height:auto;margin:0;border:1px solid var(--line);border-radius:4px}
+.minutes-figure figcaption{margin-top:12px}
+.back-link{border-top:1px solid var(--line);padding-top:28px;margin-top:48px}
+.minutes-note-example{color-scheme:dark;background:#131c24;border:1px solid #34424c;border-radius:5px;overflow:hidden;color:#e4ecf4;font-family:'DM Sans',sans-serif;line-height:1.45;padding:22px 24px;box-shadow:0 12px 35px #0002}
+.notes-meta{font-size:11px;color:#a0afbb;margin-bottom:6px}
+.notes-title{font-family:'Space Grotesk',sans-serif;font-size:30px;line-height:1.12;letter-spacing:-1.25px;font-weight:600;margin-bottom:16px;overflow-wrap:normal}
+.notes-audio{display:flex;align-items:center;gap:9px;background:#1c2731;border:1px solid #35434e;border-radius:6px;padding:11px 12px;font-size:11px;color:#a3b9b9}
+.notes-play{border-radius:50%;background:#a1caba;color:#13241f;width:28px;height:28px;display:grid;place-items:center;font-size:14px;flex:none}
+.notes-wave{height:19px;display:flex;align-items:center;gap:2px;flex:1;overflow:hidden}
+.notes-wave b{width:2px;flex:1;max-width:4px;min-width:1px;background:#5d8886;border-radius:2px}
+.notes-tabs{display:flex;gap:22px;align-items:flex-end;border-bottom:1px solid #35434e;padding-top:18px;font-size:12px;color:#a0adb7;font-weight:600;margin-bottom:18px}
+.notes-tabs strong{color:#a9d3bf;border-bottom:2px solid #a9d3bf;padding-bottom:9px}
+.notes-tabs span{padding-bottom:10px}
+.notes-inner{max-width:610px;margin:auto;padding:0 5px}
+.notes-section{margin:18px 0 20px}
+.notes-section h3{font-family:'Space Grotesk',sans-serif;color:#ebf3f5;font-size:17px;font-weight:600;margin:0 0 7px;letter-spacing:-.3px}
+.notes-section p{color:#d6e1e7;font-size:12px;line-height:1.6;margin:0}
+.notes-task{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #30404a;font-size:12px;line-height:1.5}
+.notes-check{display:block;width:12px;height:12px;border:1px solid #6c9c8e;border-radius:3px;flex:none;margin-top:4px}
+.notes-owner{color:#9bb0bc;font-size:10px;margin-top:2px}
+.notes-time{color:#a6cdb9;font-size:10px;margin-left:auto;white-space:nowrap}
+.notes-example figcaption{margin-top:12px}
+@media(max-width:560px){.minutes-note-example{padding:15px 12px}.notes-title{font-size:23px}.notes-inner{padding:0}.notes-tabs{gap:15px}.notes-time{font-size:9px}.notes-section p{font-size:11.5px}.notes-task{font-size:11px}}
+</style>
