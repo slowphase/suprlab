@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Vitals Discovery privacy policy · suprlab</title>
+<title>vitals. privacy policy · suprlab</title>
 <style>
 :root{color-scheme:dark}
 body{background:#13171a;color:#e5eaed;font:1.05rem/1.65 system-ui,sans-serif;margin:auto;max-width:40rem;padding:clamp(1.3rem,6vw,4rem) 1.3rem}
@@ -14,24 +14,23 @@ header a{font-weight:700;text-decoration:none}h1,h2{line-height:1.2;letter-spaci
 </style>
 </head>
 <body>
-<header><a href="/">suprlab_</a><span>Effective 24 December 2026</span></header>
+<header><a href="/">suprlab_</a><span>Effective 25 December 2026</span></header>
 <main>
-<h1>Vitals Discovery privacy policy</h1>
-<p>Vitals Discovery is a private study for one person. The operator connects their own WHOOP account to check which records the API provides, how far back they go and how often they change. The app does not accept other users.</p>
-<h2>What the app reads</h2>
-<p>With the account holder’s permission, the app checks the WHOOP profile once, including name, email and account ID, to confirm the connected account. It reads historical and current body measurements, physiological cycles, recovery, sleep, naps and workouts.</p>
-<p>These records may include heart rate, heart rate variability, blood oxygen, skin temperature, breathing rate, sleep stages and durations, steps, energy use, strain and recovery scores. The app also records request times, response status and changes to records to measure update intervals and reliability.</p>
-<h2>Access and storage</h2>
-<p>WHOOP handles sign-in. The app uses read-only permissions and stores encrypted access and refresh tokens so it can run unattended. It does not collect the WHOOP password or change records in WHOOP.</p>
-<p>The operator stores records in an encrypted database on a private server. Study reports are separate files in a restricted directory. Only the operator has access. This public page contains no account records.</p>
-<h2>Sharing</h2>
-<p>The app communicates with WHOOP to authorise access and retrieve data. It does not sell or publish personal information, share study records with other services, or use them for advertising or model training.</p>
-<h2>Retention and deletion</h2>
-<p>Scheduled collection stops after 72 hours. Stopping collection does not erase the files. The operator keeps records and reports only for the authorised review and within the limits of the <a href="https://developer.whoop.com/api-terms-of-use/">WHOOP API terms</a>.</p>
-<p>The account holder can stop collection and revoke access in WHOOP at any time. Revocation stops future access. The operator must separately delete local copies, including reports containing WHOOP data, when the review ends or earlier if API access is discontinued or the terms require deletion.</p>
+<h1>vitals. privacy policy</h1>
+<p>vitals. is a private, non-commercial dashboard for one person. The operator connects their own WHOOP account. This notice covers the original Vitals Discovery study and the ongoing dashboard when activated. No other users can register.</p>
+<h2>Data and purpose</h2>
+<p>The operator uses read-only access to display personal trends, reconcile corrections and check reliability. The app checks the profile on connection to match the account. The study can include profile details. The dashboard collector keeps an account identifier separately and does not need a name or email from that profile.</p>
+<p>Data can include cycles, recovery, sleep and naps, workouts, body measurements, step counts, strain, heart rate, HRV, breathing, oxygen saturation, skin temperature, sleep stages, energy and distances. Time-stamped observations can change. The app also uses request outcomes, processing times and service health for troubleshooting and a first-week audit.</p>
+<h2>Access and security</h2>
+<p>WHOOP handles sign-in. The operator stores encrypted access and refresh credentials privately for the collector. The web process has no access to those credentials. The app never asks for a WHOOP password. The private server uses encrypted database storage. The owner protects the recovery key separately.</p>
+<p>Remote dashboard access uses Cloudflare Access and Tunnel. Cloudflare processes login identity, connection information and proxied requests and responses to authenticate the owner and deliver the site. The origin also checks signed identity assertions. The site instructs browsers and proxies not to cache private responses. This public policy contains no account records.</p>
+<p>There is no advertising, third-party analytics, model training, sale or public sharing of health records. WHOOP and access providers apply their own policies to their services.</p>
+<h2>Study, retention and backups</h2>
+<p>The original study ends when collection transfers to the dashboard or at its original 72-hour limit. Study files and encrypted reports are kept only for the authorised review. A separate decision and appropriate rights are required to carry permitted personal measurements into the dashboard. This notice does not extend rights under the <a href="https://developer.whoop.com/api-terms-of-use/">WHOOP API terms</a>.</p>
+<p>Production defaults allow up to 365 days from observation for current personal records, 30 days for superseded observations and 14 days for operational diagnostics, with periodic housekeeping. Retention may be shortened where required. WHOOP recovery and strain scores and sleep-need and performance calculations are excluded from durable dashboard history by default. Where allowed, recent values are held temporarily for display for up to six minutes. No individual pulse or sleep-stage timeline is invented. Independently requested personal exports are separate and are not automatically imported.</p>
+<p>Where enabled, encrypted consistent database snapshots are verified using the existing encrypted local backup repository. They exclude WHOOP credentials, dashboard keys and temporary score data. There is no automatic off-site health backup. Backup generations may outlast a live record and require separate review and removal. The operator must remove affected snapshots, invalidate retained keys as necessary and reconcile deletions before any restore.</p>
+<h2>Control and deletion</h2>
+<p>The account holder can stop collection and disconnect access through WHOOP. Disconnection alone does not remove local files. When the study review ends, the operator removes its remaining study copies. On discontinuation of API access, termination of the API terms or an earlier applicable requirement, the operator must stop affected use and delete the relevant stored or cached material, including reports and backups. Retention limits never override those obligations.</p>
 <h2>Contact</h2>
-<p>For questions about access, corrections or deletion, contact the operator using the contact email registered for Vitals Discovery in the WHOOP Developer Dashboard.</p>
-</main>
-<footer>suprlab_ · Vitals Discovery</footer>
-</body>
-</html>
+<p>For access, correction or deletion, contact the operator at the email registered for Vitals Discovery in the WHOOP Developer Dashboard.</p>
+</main><footer>suprlab_ · vitals.</footer></body></html>
