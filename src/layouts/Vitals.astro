@@ -1,0 +1,14 @@
+---
+import Layout from './Layout.astro';
+---
+<Layout title="Building a personal wearable dashboard — vitals. — suprlab" description="Building a private, self-hosted WHOOP dashboard and discovering the surprisingly complicated business of counting steps and tracking sleep.">
+<div class="wrap">
+<header class="article-head"><a class="eyebrow" href="/projects/">SUPRLAB / PROJECT JOURNALS</a>
+<h1>Building a personal wearable dashboard</h1><p class="mono">Project Journal · vitals.</p></header>
+<article class="prose"><slot/></article></div>
+</Layout>
+<style is:global>
+.prose figure img{border-radius:7px;border:1px solid var(--line);width:100%;margin-bottom:10px}
+.prose strong{color:var(--text)}.prose pre{line-height:1.55}
+@media(min-width:1050px){.prose figure{margin:44px -90px}}
+</style>

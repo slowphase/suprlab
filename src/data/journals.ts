@@ -16,6 +16,15 @@ const technologies: Record<string, string[]> = {
 // Prepend each new journal here. The homepage uses the first three in this order.
 export const entries = [
   {
+    preview: { title: 'vitals.', summary: 'A quieter way to look at sleep, recovery and activity, built around my WHOOP.', position: '0% center' },
+    metadata: 'VITALS. / WEARABLE DASHBOARD',
+    title: 'Building a personal wearable dashboard',
+    description: 'I wore my WHOOP every day and hardly ever opened the app. I built vitals. to bring sleep, recovery, strain and activity together on one page and see how they changed over time.',
+    href: base + 'projects/vitals/',
+    image: base + 'projects/vitals/card.png',
+    tags: ['Python', 'FastAPI', 'SQLite', 'JavaScript'],
+  },
+  {
     preview: { title: 'minutes.', summary: 'From a voice memo to meeting notes, with each speaker labelled.' },
     metadata: 'MINUTES. / PERSONAL MEETING RECORDER',
     title: 'Building a personal AI meeting recorder',
@@ -51,3 +60,4 @@ export const entries = [
     image: p.image ? `${base}${p.image.replace(/^\//, '')}` : undefined,
   })),
 ];
+
