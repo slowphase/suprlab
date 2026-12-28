@@ -1,0 +1,53 @@
+import posts from './posts.json';
+import env from './env-project.json';
+const base = import.meta.env.BASE_URL;
+const labels: Record<string, string> = {
+  'turning-the-ulanzi-tc001-into-a-proper-ambient-display-with-awtrix': 'AWTRIX / AMBIENT DISPLAY',
+  'endgame-switch-lite': 'SWITCH LITE / HARDWARE MODIFICATION',
+};
+const summaries: Record<string, string> = {
+  'turning-the-ulanzi-tc001-into-a-proper-ambient-display-with-awtrix': 'Turning a Ulanzi TC001 into an ambient LED display with AWTRIX, from flashing firmware to making the little screen useful day to day.',
+  'endgame-switch-lite': 'A Nintendo Switch Lite build with TMR joysticks and black buttons, with notes on the hardware changes and how its Picofly mod works.',
+};
+const technologies: Record<string, string[]> = {
+  'turning-the-ulanzi-tc001-into-a-proper-ambient-display-with-awtrix': ['ESP32', 'Python', 'AWTRIX'],
+  'endgame-switch-lite': ['Nintendo Switch Lite', 'TMR', 'Picofly'],
+};
+// Prepend each new journal here. The homepage uses the first three in this order.
+export const entries = [
+  {
+    preview: { title: 'minutes.', summary: 'From a voice memo to meeting notes, with each speaker labelled.' },
+    metadata: 'MINUTES. / PERSONAL MEETING RECORDER',
+    title: 'Building a personal AI meeting recorder',
+    description: 'From a Cardputer or iPhone voice memo to speaker-labelled transcripts and structured meeting notes. A private, self-hosted recording library with pay-per-use AI processing.',
+    href: `${base}projects/minutes/`,
+    image: `${base}projects/minutes/cardputer.webp`,
+    tags: ['ESP32', 'Python', 'React', 'SQLite'],
+  },
+  {
+    preview: { title: 'Kindle Dashboard', summary: 'An old Kindle gets a second life showing the weather and the day ahead.', image: base + 'projects/kindle-dashboard/workspace.webp' },
+    metadata: 'KINDLE / AMBIENT E-INK DASHBOARD',
+    title: 'Kindle Dashboard',
+    description: 'An unused Kindle displaying weather, an agenda, ENV readings and server health. Python renders the pages on a home server; a lightweight Kindle script manages the display.',
+    href: `${base}projects/kindle-dashboard/`,
+    image: `${base}projects/kindle-dashboard/card.webp`,
+    tags: ['Python', 'Pillow', 'Linux', 'E-ink'],
+  },
+  {
+    preview: { title: 'env.', summary: 'A room sensor, an air purifier and a closer look at the air at home.', position: '4% center' },
+    metadata: 'ENV. / ENVIRONMENTAL OBSERVATORY',
+    title: env.title,
+    description: 'Indoor sensors, an air purifier and regional observations brought together in a private environmental observatory, with live readings, interactive history and honest coverage.',
+    href: `${base}projects/env/`,
+    image: `${base}projects/env/dashboard-card.webp`,
+    tags: ['ESP32', 'Python', 'SQLite'],
+  },
+  ...posts.filter(p => p.type === 'post' && p.tags.some(t => t.slug === 'project-journal')).map(p => ({
+    metadata: labels[p.slug],
+    title: p.title,
+    description: summaries[p.slug] || p.excerpt,
+    tags: technologies[p.slug] || [],
+    href: `${base}${p.slug}/`,
+    image: p.image ? `${base}${p.image.replace(/^\//, '')}` : undefined,
+  })),
+];
