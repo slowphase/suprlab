@@ -6,25 +6,24 @@ import { Image } from 'astro:assets';
 import polaroid from '../assets/suprlab-polaroid.png';
 const base=import.meta.env.BASE_URL;
 const cards=[
-["Classroom.","Web app / Science","Offline","The science toolkit.","Graph data, balance equations and explore physics with free tools for secondary science. Open them in your browser, even when the school Wi-Fi drops out.","classroom-hero.svg","https://classroom.suprlab.net/","Open Classroom","Repository","https://github.com/slowphase/classroom","#83d4f4","#101d2a"],
-["daybook.","Web app / Education","Self-hosted","Your teaching day, organised.","Plan lessons, build timetables and keep markbooks and seating plans together in a self-hosted workspace. Built by a teacher, for teachers.","daybook/daybook-hero.webp","/projects/daybook/","Explore project","Repository","https://github.com/slowphase/daybook","#67c5b7","#132022"],
-["daily.","Web app / Journalling","Self-hosted","A journal of your own.","Write a few thoughts, check in on your mood, energy and calmness, and look back through the days. A self-hosted bullet journal for one person.","daily/daily-hero.png","/projects/daily/","Explore project","Repository","https://github.com/slowphase/daily","#ace557","#14151b"],
-["FM-1 Pocket","Web audio / Music","Browser + Mac","Turn the knobs. Make some noise.","Explore the M-VAVE FM-1 community firmware library, play the instruments and experiment with their controls in your browser or on your Mac.","fm1-feature-hero.webp","/projects/fm1-pocket-player/","Browser player","Mac app","/projects/fm1-pocket-mac/","#ff9858","#133838"],
-["slot.advance","Firmware / Retro gaming","Anbernic RG SP","A little more Game Boy.","GBA-focused firmware for the Anbernic RG SP. Close the lid to sleep, pick up where you left off and take your saves with you.","slot-advance.webp","/projects/slot-advance/","Explore project","Repository","https://github.com/slowphase/slot.advance","#f9e65c","#222"],
-["slowphaseOS","Firmware / Pocket computing","Cardputer ADV","A pocket computer, reimagined.","Turn a Cardputer ADV into a pocket science toolkit and SSH terminal, with offline tools and a recovery environment built in.","slowphaseos-hero.webp","/projects/slowphaseos/","Explore project","Repository","https://github.com/slowphase/slowphaseOS","#c4acf0","#221935"]
+["Classroom.","Science","Offline","Free offline tools for graphing, chemistry and physics.","classroom-hero.svg","https://classroom.suprlab.net/","Open Classroom","Repository","https://github.com/slowphase/classroom","#83d4f4","#101d2a"],
+["daybook.","Education","Self-hosted","Lesson plans, markbooks and seating charts in one place.","daybook/daybook-hero.webp","/projects/daybook/","Explore project","Repository","https://github.com/slowphase/daybook","#67c5b7","#132022"],
+["daily.","Journalling","Self-hosted","A bullet journal with mood, energy and calmness tracking.","daily/daily-hero.png","/projects/daily/","Explore project","Repository","https://github.com/slowphase/daily","#ace557","#14151b"],
+["FM-1 Pocket","Music","Browser + Mac","Play community instruments for the M-VAVE FM-1 synth.","fm1-feature-hero.webp","/projects/fm1-pocket-player/","Browser player","Mac app","/projects/fm1-pocket-mac/","#ff9858","#133838"],
+["slot.advance","Retro gaming","Anbernic RG SP","GBA firmware with real sleep, instant resume and portable saves.","slot-advance.webp","/projects/slot-advance/","Explore project","Repository","https://github.com/slowphase/slot.advance","#f9e65c","#222"],
+["slowphaseOS","Pocket computing","Cardputer ADV","A pocket science toolkit with an SSH terminal and recovery tools.","slowphaseos-hero.webp","/projects/slowphaseos/","Explore project","Repository","https://github.com/slowphase/slowphaseOS","#c4acf0","#221935"]
 ];
 ---
 <Layout><section class="hero wrap"><div class="hero-copy"><div class="eyebrow"><span class="cross">✳</span> <span>BITS, BOARDS & BLEEPS</span></div><h1>A place for things<br/>worth <em>making.</em></h1><div class="hero-bottom"><p><span class="accent-blue">Small devices.</span> <span class="accent-orange">Long nights.</span><br/>Independent projects, useful guides, and build notes.</p><a class="text-link" href="#journals">Explore the projects <span class="plus">+</span></a></div></div><figure class="hero-polaroid"><Image src={polaroid} widths={[280, 560, 840]} sizes="(max-width: 960px) min(45vw, 350px), (max-width: 1100px) 287.5px, 350px" width={350} alt="Illustrated portrait of Dean against a teal background, framed as a Polaroid captioned BUILD. TINKER. REPEAT." format="webp" quality={85} loading="eager" /></figure></section>
 <section id="projects" class="wrap section">
   <div class="section-heading"><h2>On the <span class="accent-orange">workbench</span></h2><span class="mono">SELECTED PROJECTS</span></div>
   <div class="six">
-    {cards.map(([name,cat,platform,tag,desc,img,href,first,second,link,color,bg])=>
+    {cards.map(([name,cat,platform,desc,img,href,first,second,link,color,bg])=>
       <article class="tile" data-project={name} style={{'--ink':color,'--paper':bg}}>
         <a class="cover" href={href} aria-label={name}><img src={'/projects/'+img} alt=""/>{name==="Classroom."&&<div class="wordmark">Classroom<span>.</span><small>The science toolkit.</small></div>}{name==="daily."&&<img class="nameplate" src="/projects/daily/daily-hero.png" alt=""/>}</a>
         <div class="info">
           <div class="labels"><span>{cat}</span><span>{platform}</span></div>
           <h3><a href={href}>{name.replace(/\.$/,'')}{name.endsWith('.')&&<span>.</span>}</a></h3>
-          <div class="strap">{tag}</div>
           <p>{desc}</p>
           <div class="project-links"><a href={href}>{first}</a><a href={link}>{second}</a></div>
         </div>
@@ -83,9 +82,9 @@ const cards=[
 @media(max-width:980px){.entries{gap:14px}.entry>div{padding:16px}.entry h3{font-size:21px}.entry p{font-size:15px}}
 @media(max-width:760px){.entries{grid-template-columns:1fr}.entry{display:grid;grid-template-columns:34% 1fr}.entry img{object-position:var(--mobile-focus,center);height:100%;aspect-ratio:auto;min-width:0;object-fit:cover}.entry>div{padding:16px}.entry p{font-size:14px;margin-bottom:12px}.entry span{font-size:13px}.entry h3{font-size:20px}.manuals{padding:22px;display:block;margin-top:8px}.manuals span{margin-top:18px;border-top:1px solid #4a4430;padding-top:16px}.manuals p{font-size:15px}.manuals h3{font-size:23px}}
 
-.six{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:24px}
-.tile{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--panel)}
-.cover{aspect-ratio:2;display:block;background:var(--paper);overflow:hidden;border-bottom:1px solid var(--line);position:relative}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:24px}
+.tile{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.cover{aspect-ratio:1.85;display:block;background:var(--paper);overflow:hidden;position:relative}
 .cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .tile[data-project="daybook."] img,.tile[data-project="daily."] img{object-fit:contain}
 .tile[data-project="Classroom."] .cover{
@@ -99,15 +98,41 @@ const cards=[
 .wordmark small{display:block;font-size:3.15cqw;font-weight:500;color:#aadcf3;letter-spacing:-.09cqw;margin-top:1.9cqw}
 .tile[data-project="daily."] .cover{background:#14151b}
 .tile[data-project="daily."] img:first-child{width:132%;max-width:none;left:auto;object-position:bottom;mask-image:linear-gradient(to right,transparent 30%,black 46%)}
-.tile[data-project="daily."] .nameplate{width:134%;max-width:none;top:-9%;left:-3%;object-position:left center;clip-path:inset(0 69% 20% 0);mask-image:linear-gradient(to bottom,black 69%,transparent 74%)}
-.info{display:flex;flex:1;flex-direction:column;padding:25px 28px}
-.labels{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;font:11px/1.4 var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.info h3{margin:15px 0 4px;font-size:34px;line-height:1.1;letter-spacing:-1.2px}
-.info h3 span,.info .project-links a:first-child,.strap{color:var(--ink)}
-.strap{font-size:18px;letter-spacing:-.35px;font-weight:600}
-.info p{font-size:16px;line-height:1.5;color:#bbb;margin:10px 0 22px}
-.info .project-links{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap}
+.tile[data-project="daily."] .nameplate{width:134%;max-width:none;top:-11%;left:-3%;object-position:left center;clip-path:inset(0 69% 20% 0);mask-image:linear-gradient(to bottom,black 69%,transparent 74%)}
+.info{display:flex;flex:1;flex-direction:column}
+.labels{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.info h3 span,.info .project-links a:first-child{color:var(--ink)}
+.info .project-links{margin-top:auto;flex-wrap:wrap}
 .info a:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:1050px){.info{padding:20px}.labels{font-size:10px;letter-spacing:.4px}.strap{font-size:16px}.info h3{font-size:30px}.info p{font-size:15px}}
-@media(max-width:800px){.six{grid-template-columns:1fr;gap:18px}.labels{font-size:clamp(8px,2.4vw,11px)}.info .project-links{font-size:14px}.info h3{margin-top:12px}.info p{margin-bottom:16px}.info{padding:18px}.info .project-links{padding-top:13px}}
+#projects .info{padding:20px 24px 22px}
+#projects .info h3{font-size:25px;letter-spacing:-.7px;line-height:1.16;margin:9px 0 8px}
+#projects .labels{font-size:10px;letter-spacing:.9px;line-height:1.4}
+#projects .info p{font-size:16px;line-height:1.45;color:var(--muted);margin:0 0 20px}
+#projects .project-links{border:none;padding:0;gap:20px;font-size:14px}
+#projects .tile:hover{border-color:var(--ink)}
+#projects .tile[data-project="slot.advance"] img,#projects .tile[data-project="slowphaseOS"] img{object-fit:contain;background:#17151e}
+@media(max-width:980px){
+#projects .six{gap:14px}
+#projects .info{padding:16px}
+#projects .info h3{font-size:21px}
+#projects .info p{font-size:15px}
+#projects .labels{font-size:9px;letter-spacing:.2px}
+#projects .project-links{font-size:13px;gap:12px}
+}
+@media(max-width:760px){
+#projects .six{grid-template-columns:1fr}
+#projects .tile{display:grid;grid-template-columns:34% 1fr}
+#projects .cover{aspect-ratio:auto;min-width:0;height:100%}
+#projects .info h3{font-size:20px;margin:6px 0}
+#projects .info p{font-size:14px;margin:0 0 12px}
+#projects .project-links{gap:14px;font-size:13px}
+#projects .tile .cover img:first-child{width:100%;height:100%;inset:0;object-fit:cover;transform:none;mask-image:none;object-position:83% center}
+#projects .tile .wordmark,#projects .tile .nameplate{display:none}
+#projects .tile[data-project="Classroom."] .cover img:first-child{object-position:24% center}
+#projects .tile[data-project="daily."] .cover img:first-child{object-position:84% center}
+#projects .tile[data-project="FM-1 Pocket"] .cover img:first-child{object-position:61% center}
+#projects .tile[data-project="slowphaseOS"] .cover img:first-child{object-position:94% center}
+#projects .tile[data-project="slot.advance"] .cover img:first-child{object-position:92% center}
+}
+@media(max-width:370px){#projects .labels span+span{display:none}#projects .info{padding:12px}#projects .project-links{font-size:12px;gap:9px}}
 </style>
