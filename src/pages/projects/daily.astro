@@ -1,0 +1,80 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const repo='https://github.com/slowphase/daily';
+const docs=repo+'/blob/main/';
+const views=[
+['Today','A few lines about the day','I wanted to jot down three or four things before bed. A few things worth remembering, perhaps a line about how I was feeling. On some days a single sentence would do.','In daily. the page starts with a single bullet. Write a thought, press Enter and carry on if there’s more. Edits save as you type. You can come back later and pick up where you left off.','One thought per bullet, with an optional check-in.'],
+['Trends','A day in three colours','It’s quite possible to be in a good mood and absolutely knackered. A single rating for the day would have to do quite a bit of work.','Mood, Energy and Calmness each have a scale of one to five. Fill in whichever ones you like. Each gets its own calendar and average over 30, 90 or 365 days. Miss a day and the square stays blank.','Select a square to open the entry behind it.'],
+['Archive','Finding your way back','Sometimes you remember a phrase. Sometimes all you’ve got is a vague idea that it was a Tuesday in March.','Search your entries or browse a month, then open a day to keep writing. You can also restore an earlier version. Restoring creates another revision, so the version you just replaced is still there.','Search by phrase or browse the journal month by month.']
+];
+---
+<Layout title="daily. — suprlab" description="A self-hosted bullet journal for one person. Write a few lines, track mood, energy and calmness, and rediscover old entries on your own server.">
+<div class="wrap">
+<header class="article-head">
+<a class="eyebrow" href="/#projects">SUPRLAB / SELECTED PROJECTS</a>
+<h1>daily<span>.</span></h1>
+<p>A journal of your own.</p>
+<div class="project-links"><a href={repo+'/releases/latest'}>Latest release</a><a href={repo}>Repository</a><a href={docs+'INSTALL.md'}>Installation guide</a></div>
+</header>
+<article class="prose project-prose">
+<section class="copy"><h2>Why I built daily.</h2><p>{views[0][2]}</p>
+<p>I briefly considered building a dedicated journalling device around a Cardputer ADV. I liked the idea of a little keyboard and a screen with nothing else on it. Then I thought about how often I’d have my phone to hand and the Cardputer in another room.</p>
+<p>So I built a small, open-source bullet journal for one person. It runs on your own server and opens in a browser.</p></section>
+{views.map(([name,title,intro,detail,caption],i)=>
+<section class="showcase">
+<div class="copy"><h2>{title}</h2>{i>0&&<p>{intro}</p>}<p>{detail}</p></div>
+<figure>
+<button class="shot" aria-label={'Enlarge '+name+' screenshot'}>
+<picture><source media="(max-width:620px)" srcset={'/projects/daily/mobile-'+name.toLowerCase()+'.png'}/><img src={'/projects/daily/desktop-'+name.toLowerCase()+'.png'} alt={'daily. '+name+' view with fictional entries. '+caption}/></picture>
+</button>
+<figcaption><strong>{name}.</strong> {caption}</figcaption>
+</figure>
+</section>)}
+<div class="copy">
+<p class="note">All entries and ratings shown here are fictional. Select any screenshot to enlarge it.</p>
+<h2>Your server, your data</h2>
+<p>daily. runs in a single Docker container and stores your journal in SQLite. There’s no subscription, hosted account or analytics. Export your latest entries as Markdown or take the full revision history with you as JSON.</p>
+<p>A passphrase controls access to the app. The database and exports are stored in plain text, and clearing a day keeps its previous revisions. Keep your storage private and <a href={docs+'BACKUP.md'}>test your backups</a>.</p>
+<h2>Getting started</h2>
+<p><a href={repo+'/releases/tag/v1.0.0'}>daily. v1.0.0</a> is available under the MIT licence. Follow the <a href={docs+'INSTALL.md'}>installation guide</a> to build it with Docker Compose, choose a passphrase and set your time zone before your first entry.</p>
+<p>For phone access, set up <a href={docs+'INSTALL.md#phone-and-remote-access'}>HTTPS</a> and add daily. to your home screen. You’ll need a connection to your server to use it.</p>
+<div class="project-links end"><a href={repo}>View on GitHub</a><a href={docs+'INSTALL.md'}>Installation guide</a><a href={docs+'PRIVACY.md'}>Privacy</a></div>
+</div></article>
+<dialog><button aria-label="Close screenshot">×</button><img alt="Enlarged daily. screenshot"/></dialog>
+</div></Layout>
+<style>
+.article-head h1 span,.project-links a:first-child{color:#ace557}
+.article-head p{font-size:22px;margin:0 0 22px}
+.project-links{flex-wrap:wrap;gap:12px 23px}
+.prose{max-width:none}
+.copy{max-width:760px;margin:auto}
+.prose figure{max-width:980px;margin:28px auto 42px}
+.shot{width:100%;display:block;border:1px solid #3b3b3e;border-radius:8px;overflow:hidden;padding:0;background:#131419;cursor:zoom-in}
+.shot:hover{border-color:#ace557}
+.shot img,picture{display:block;margin:0;width:100%}
+figcaption{margin-top:9px;line-height:1.45}
+figcaption strong{color:#eee}
+.note{font-size:14px;color:var(--muted)!important}
+.end{border-top:1px solid var(--line);padding-top:22px;margin-top:28px}
+.end a{text-decoration:none;color:var(--text)}
+dialog{padding:0;max-width:96vw;max-height:95dvh;border:0;background:#131419}
+dialog::backdrop{background:#000d}
+dialog img{display:block;max-width:none;width:auto;max-height:none}
+dialog button{position:fixed;top:12px;right:14px;background:#28282a;color:white;font-size:26px;border:1px solid #555;border-radius:50%;width:42px;height:42px;cursor:pointer}
+@media(max-width:620px){.prose figure{max-width:320px}.project-links{font-size:14px;gap:8px 14px}.prose h2{font-size:25px}.prose{font-size:16px;line-height:1.65}.article-head{padding-bottom:0}}
+</style>
+
+<script>
+ const dialog = document.querySelector('dialog')!;
+ const image = dialog.querySelector('img')!;
+ document.querySelectorAll<HTMLButtonElement>('.shot').forEach(button => {
+   button.addEventListener('click', () => {
+     const shot = button.querySelector('img')!;
+     image.src = shot.currentSrc;
+     image.alt = shot.alt;
+     dialog.showModal();
+     dialog.scrollTo(0,0);
+   });
+ });
+ dialog.addEventListener('click', () => dialog.close());
+</script>
