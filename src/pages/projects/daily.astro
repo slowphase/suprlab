@@ -3,15 +3,15 @@ import Layout from '../../layouts/Layout.astro';
 const repo='https://github.com/slowphase/daily';
 const docs=repo+'/blob/main/';
 const views=[
-['Today','A few lines about the day','I wanted to jot down three or four things before bed. A few things worth remembering, perhaps a line about how I was feeling. On some days a single sentence would do.','In daily. the page starts with a single bullet. Write a thought, press Enter and carry on if there’s more. Edits save as you type. You can come back later and pick up where you left off.','One thought per bullet, with an optional check-in.'],
-['Trends','A day in three colours','It’s quite possible to be in a good mood and absolutely knackered. A single rating for the day would have to do quite a bit of work.','Mood, Energy and Calmness each have a scale of one to five. Fill in whichever ones you like. Each gets its own calendar and average over 30, 90 or 365 days. Miss a day and the square stays blank.','Select a square to open the entry behind it.'],
-['Archive','Finding your way back','Sometimes you remember a phrase. Sometimes all you’ve got is a vague idea that it was a Tuesday in March.','Search your entries or browse a month, then open a day to keep writing. You can also restore an earlier version. Restoring creates another revision, so the version you just replaced is still there.','Search by phrase or browse the journal month by month.']
+['Today','A few lines about the day','I wanted to jot down three or four things before bed. A few things worth remembering, perhaps a line about how I was feeling. On some days a single sentence would do.','Most days I’m happy to leave it at a few bullet points. Press Enter after each thought and daily. saves as you type.','A few bullets, a reflection and a check-in.'],
+['Trends','Three questions, five colours','It’s quite possible to be in a good mood and absolutely knackered. A single rating for the day would have to do quite a bit of work.','Rate Mood, Energy and Calmness from one to five, or skip any of them. The colours follow you from the check-in to Trends and the Archive. One is red, two orange, three yellow, four green and five blue. Unrated days stay grey.','Each rating has its own calendar and average over 30, 90 or 365 days. Select a square to open that day.'],
+['Archive','Finding your way back','Sometimes you remember a phrase. Sometimes all you’ve got is a vague idea that it was a Tuesday in March.','Search looks through both your bullets and your reflections. If you wrote a reflection, the first couple of lines appear below the bullets in the Archive. Open any day to carry on writing. You can also restore an earlier version. Restoring creates another revision, so the version you just replaced is still there.','Search by phrase or browse the journal month by month.']
 ];
 ---
-<Layout title="daily. — suprlab" description="A self-hosted bullet journal for one person. Write a few lines, track mood, energy and calmness, and rediscover old entries on your own server.">
+<Layout title="daily. — suprlab" description="A self-hosted bullet journal for one person. Jot down a few bullets, write a longer reflection and track mood, energy and calmness on your own server.">
 <div class="wrap">
 <header class="article-head">
-<a class="eyebrow" href="/#projects">SUPRLAB / SELECTED PROJECTS</a>
+<a class="eyebrow" href="/#projects">SUPRLAB / WORKBENCH</a>
 <h1>daily<span>.</span></h1>
 <p>A journal of your own.</p>
 <div class="project-links"><a href={repo+'/releases/latest'}>Latest release</a><a href={repo}>Repository</a><a href={docs+'INSTALL.md'}>Installation guide</a></div>
@@ -22,10 +22,11 @@ const views=[
 <p>So I built a small, open-source bullet journal for one person. It runs on your own server and opens in a browser.</p></section>
 {views.map(([name,title,intro,detail,caption],i)=>
 <section class="showcase">
-<div class="copy"><h2>{title}</h2>{i>0&&<p>{intro}</p>}<p>{detail}</p></div>
+<div class="copy"><h2>{title}</h2>{i>0&&<p>{intro}</p>}<p>{detail}</p>
+{i===0&&<p>Sometimes the last bullet turns out to be the start of a paragraph. That’s what <strong>Add a reflection</strong> is for. It opens a space below the list where you can keep writing. You can tuck it away again without losing a word. Next time you open that day, your reflection will be there.</p>}</div>
 <figure>
 <button class="shot" aria-label={'Enlarge '+name+' screenshot'}>
-<picture><source media="(max-width:620px)" srcset={'/projects/daily/mobile-'+name.toLowerCase()+'.png'}/><img src={'/projects/daily/desktop-'+name.toLowerCase()+'.png'} alt={'daily. '+name+' view with fictional entries. '+caption}/></picture>
+<picture><source media="(max-width:620px)" srcset={'/projects/daily/mobile-'+name.toLowerCase()+'.png?v=1.1.1'}/><img src={'/projects/daily/desktop-'+name.toLowerCase()+'.png?v=1.1.1'} alt={'daily. '+name+' view with fictional entries. '+caption}/></picture>
 </button>
 <figcaption><strong>{name}.</strong> {caption}</figcaption>
 </figure>
@@ -36,7 +37,8 @@ const views=[
 <p>daily. runs in a single Docker container and stores your journal in SQLite. There’s no subscription, hosted account or analytics. Export your latest entries as Markdown or take the full revision history with you as JSON.</p>
 <p>A passphrase controls access to the app. The database and exports are stored in plain text, and clearing a day keeps its previous revisions. Keep your storage private and <a href={docs+'BACKUP.md'}>test your backups</a>.</p>
 <h2>Getting started</h2>
-<p><a href={repo+'/releases/tag/v1.0.0'}>daily. v1.0.0</a> is available under the MIT licence. Follow the <a href={docs+'INSTALL.md'}>installation guide</a> to build it with Docker Compose, choose a passphrase and set your time zone before your first entry.</p>
+<p><a href={repo+'/releases/tag/v1.1.1'}>daily. v1.1.1</a> is available under the MIT licence. Follow the <a href={docs+'INSTALL.md'}>installation guide</a> to build it with Docker Compose, choose a passphrase and set your time zone before your first entry.</p>
+<p>Already running v1.0.0? Follow the <a href={docs+'INSTALL.md#upgrading-an-existing-v100-journal-for-reflections'}>offline upgrade guide</a> to add reflections to your existing journal.</p>
 <p>For phone access, set up <a href={docs+'INSTALL.md#phone-and-remote-access'}>HTTPS</a> and add daily. to your home screen. You’ll need a connection to your server to use it.</p>
 <div class="project-links end"><a href={repo}>View on GitHub</a><a href={docs+'INSTALL.md'}>Installation guide</a><a href={docs+'PRIVACY.md'}>Privacy</a></div>
 </div></article>

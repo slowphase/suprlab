@@ -7,7 +7,7 @@ const base=import.meta.env.BASE_URL;
 const cards=[
 ["Classroom.","Science","Offline","Free offline tools for graphing, chemistry and physics.","classroom-hero.svg","https://classroom.suprlab.net/","Open Classroom","Repository","https://github.com/slowphase/classroom","#83d4f4","#101d2a"],
 ["daybook.","Education","Self-hosted","Lesson plans, markbooks and seating charts in one place.","daybook/daybook-hero.webp","/projects/daybook/","Explore project","Repository","https://github.com/slowphase/daybook","#67c5b7","#132022"],
-["daily.","Journalling","Self-hosted","A bullet journal with mood, energy and calmness tracking.","daily/daily-hero.png","/projects/daily/","Explore project","Repository","https://github.com/slowphase/daily","#ace557","#14151b"],
+["daily.","Journalling","Self-hosted","A bullet journal with optional reflections and check-ins.","daily/daily-hero.png?v=1.1.1","/projects/daily/","Explore project","Repository","https://github.com/slowphase/daily","#ace557","#14151b"],
 ["FM-1 Pocket","Music","Browser + Mac","Play community instruments for the M-VAVE FM-1 synth.","fm1-feature-hero.webp","/projects/fm1-pocket-player/","Browser player","Mac app","/projects/fm1-pocket-mac/","#ff9858","#133838"],
 ["slot.advance","Retro gaming","Anbernic RG SP","GBA firmware with real sleep, instant resume and portable saves.","slot-advance.webp","/projects/slot-advance/","Explore project","Repository","https://github.com/slowphase/slot.advance","#f9e65c","#222"],
 ["slowphaseOS","Pocket computing","Cardputer ADV","A pocket science toolkit with an SSH terminal and recovery tools.","slowphaseos-hero.webp","/projects/slowphaseos/","Explore project","Repository","https://github.com/slowphase/slowphaseOS","#c4acf0","#221935"]
@@ -19,7 +19,7 @@ const cards=[
   <div class="six">
     {cards.map(([name,cat,platform,desc,img,href,first,second,link,color,bg])=>
       <article class="tile" data-project={name} style={{'--ink':color,'--paper':bg}}>
-        <a class="cover" href={href} aria-label={name}><img src={'/projects/'+img} alt=""/>{name==="Classroom."&&<div class="wordmark">Classroom<span>.</span><small>The science toolkit.</small></div>}{name==="daily."&&<img class="nameplate" src="/projects/daily/daily-hero.png" alt=""/>}</a>
+        <a class="cover" href={href} aria-label={name}><img src={'/projects/'+img} alt=""/>{name==="Classroom."&&<div class="wordmark">Classroom<span>.</span><small>The science toolkit.</small></div>}{name==="daily."&&<img class="nameplate" src="/projects/daily/daily-hero.png?v=1.1.1" alt=""/>}</a>
         <div class="info">
           <div class="labels"><span>{cat}</span><span>{platform}</span></div>
           <h3><a href={href}>{name.replace(/\.$/,'')}{name.endsWith('.')&&<span>.</span>}</a></h3>
@@ -142,6 +142,8 @@ const cards=[
 #projects .tile .wordmark,#projects .tile .nameplate{display:none}
 #projects .tile[data-project="Classroom."] .cover img:first-child{object-position:24% center}
 #projects .tile[data-project="daily."] .cover img:first-child{object-position:84% center}
+/* Keep the five indicators from the original banner above the mobile moon crop. */
+#projects .tile[data-project="daily."] .nameplate{display:block;width:540px;height:auto;left:calc(50% - 56px);top:-11px;mask-image:none;clip-path:inset(14% 86% 79% 7%)}
 #projects .tile[data-project="FM-1 Pocket"] .cover img:first-child{object-position:61% center}
 #projects .tile[data-project="slowphaseOS"] .cover img:first-child{object-position:94% center}
 #projects .tile[data-project="slot.advance"] .cover img:first-child{object-position:92% center}
