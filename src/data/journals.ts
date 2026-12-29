@@ -1,6 +1,16 @@
 import posts from './posts.json';
 import env from './env-project.json';
 const base = import.meta.env.BASE_URL;
+const previews: Record<string, { title: string; summary: string; position?: string }> = {
+  'turning-the-ulanzi-tc001-into-a-proper-ambient-display-with-awtrix': {
+    title: 'Ulanzi TC001',
+    summary: 'Flashing AWTRIX and setting up an LED clock as an ambient display.',
+  },
+  'endgame-switch-lite': {
+    title: 'Endgame Switch Lite',
+    summary: 'A Switch Lite rebuild with TMR joysticks, black buttons and a Picofly mod.',
+  },
+};
 const labels: Record<string, string> = {
   'turning-the-ulanzi-tc001-into-a-proper-ambient-display-with-awtrix': 'AWTRIX / AMBIENT DISPLAY',
   'endgame-switch-lite': 'SWITCH LITE / HARDWARE MODIFICATION',
@@ -34,12 +44,12 @@ export const entries = [
     tags: ['ESP32', 'Python', 'React', 'SQLite'],
   },
   {
-    preview: { title: 'Kindle Dashboard', summary: 'An old Kindle gets a second life showing the weather and the day ahead.', image: base + 'projects/kindle-dashboard/workspace.webp' },
+    preview: { title: 'Kindle Dashboard', summary: 'An old Kindle gets a second life showing the weather and the day ahead.' },
     metadata: 'KINDLE / AMBIENT E-INK DASHBOARD',
     title: 'Kindle Dashboard',
     description: 'An unused Kindle displaying weather, an agenda, ENV readings and server health. Python renders the pages on a home server; a lightweight Kindle script manages the display.',
     href: `${base}projects/kindle-dashboard/`,
-    image: `${base}projects/kindle-dashboard/card.webp`,
+    image: `${base}projects/kindle-dashboard/workspace.webp`,
     tags: ['Python', 'Pillow', 'Linux', 'E-ink'],
   },
   {
@@ -52,6 +62,7 @@ export const entries = [
     tags: ['ESP32', 'Python', 'SQLite'],
   },
   ...posts.filter(p => p.type === 'post' && p.tags.some(t => t.slug === 'project-journal')).map(p => ({
+    preview: previews[p.slug],
     metadata: labels[p.slug],
     title: p.title,
     description: summaries[p.slug] || p.excerpt,

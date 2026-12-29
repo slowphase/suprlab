@@ -1,5 +1,5 @@
 ---
-import { entries } from '../data/journals';
+import ProjectJournalGrid from '../components/ProjectJournalGrid.astro';
 import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 import polaroid from '../assets/suprlab-polaroid.png';
@@ -35,21 +35,7 @@ const cards=[
     <h2>Project <span style="color:var(--green)">journals</span></h2>
     <span class="mono">BUILD LOGS &amp; EXPERIMENTS</span>
   </div>
-  <div class="entries">
-    {entries.slice(0, 3).map(entry => {
-      const preview = 'preview' in entry ? entry.preview : undefined;
-      return (
-        <a class="entry" href={entry.href}>
-          <img src={preview?.image ?? entry.image} alt="" loading="lazy" style={{'--mobile-focus': preview?.position}}/>
-          <div>
-            <h3>{preview?.title ?? entry.title}</h3>
-            <p>{preview?.summary ?? entry.description}</p>
-            <span>Read journal &nbsp;→</span>
-          </div>
-        </a>
-      );
-    })}
-  </div>
+  <ProjectJournalGrid limit={3} heading="h3"/>
   <a class="all" href={`${base}projects/`}>Explore all project journals <b>+</b></a>
 </section>
 <section class="wrap" id="handbooks">
@@ -78,21 +64,15 @@ const cards=[
   #handbooks{padding-top:22px}
   .wrap .section-heading>.mono{display:none}
 }
-.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.entry{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.entry img{object-position:50% 49%;display:block;width:100%;aspect-ratio:1.85;object-fit:cover}
-.entry>div{padding:22px 24px;display:flex;flex:1;flex-direction:column}
-.entry h3,.manuals h3{font-size:25px;letter-spacing:-.7px;line-height:1.16;margin:0 0 8px}
-.entry p,.manuals p{font-size:16px;line-height:1.45;color:var(--muted);margin:0 0 20px}
-.entry span,.all{color:var(--green);font-size:14px;margin-top:auto}
-.entry:hover{border-color:var(--green);color:white}
+.manuals h3{font-size:25px;letter-spacing:-.7px;line-height:1.16;margin:0 0 8px}
+.manuals p{font-size:16px;line-height:1.45;color:var(--muted);margin:0 0 20px}
+.all{color:var(--green);font-size:14px;margin-top:auto}
 .all{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #354431;padding:20px 0;font-size:16px}
 .all b{font-size:24px;line-height:1;font-weight:400}
 .manuals{background:#25231c;border:1px solid #4a4430;border-radius:6px;display:flex;align-items:center;justify-content:space-between;padding:29px 32px;gap:20px}
 .manuals span{color:var(--yellow);display:flex;align-items:center;gap:12px}
 .manuals p{margin:0}.manuals span{font-size:15px;white-space:nowrap}
-@media(max-width:980px){.entries{gap:14px}.entry>div{padding:16px}.entry h3{font-size:21px}.entry p{font-size:15px}}
-@media(max-width:760px){.entries{grid-template-columns:1fr}.entry{display:grid;grid-template-columns:34% 1fr}.entry img{object-position:var(--mobile-focus,center);height:100%;aspect-ratio:auto;min-width:0;object-fit:cover}.entry>div{padding:16px}.entry p{font-size:14px;margin-bottom:12px}.entry span{font-size:13px}.entry h3{font-size:20px}.manuals{padding:22px;display:block}.manuals span{margin-top:18px;border-top:1px solid #4a4430;padding-top:16px}.manuals p{font-size:15px}.manuals h3{font-size:23px}}
+@media(max-width:760px){.manuals{padding:22px;display:block}.manuals span{margin-top:18px;border-top:1px solid #4a4430;padding-top:16px}.manuals p{font-size:15px}.manuals h3{font-size:23px}}
 
 .six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:24px}
 .tile{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
