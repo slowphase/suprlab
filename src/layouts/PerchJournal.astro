@@ -1,0 +1,33 @@
+---
+import Layout from './Layout.astro';
+const {title,description}=Astro.props.frontmatter;
+---
+<Layout {title} {description}>
+  <div class="wrap">
+    <header class="article-head">
+      <a class="eyebrow" href="/projects/">SUPRLAB / PROJECT JOURNALS</a>
+      <h1>{title}</h1>
+      <p class="mono">WAVESHARE ESP32-S3 · C++ / ESP-IDF / PYTHON</p>
+    </header>
+    <article class="prose project-prose"><slot/></article>
+  </div>
+</Layout>
+<style>
+.prose :global(img.desk){aspect-ratio:1.85;object-fit:cover;object-position:50% 25%}
+.article-head{max-width:940px}
+.mono{font-size:12px;color:var(--muted)}
+.prose :global(figure){margin:32px 0}
+.prose :global(img){display:block;width:100%;margin:0;height:auto;border-radius:6px}
+.prose :global(.screens){display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.prose :global(.screens img){image-rendering:pixelated}
+.prose :global(.n3){grid-template-columns:repeat(3,1fr)}
+.prose :global(.n2){grid-template-columns:repeat(2,1fr);max-width:500px;margin:auto}
+.prose :global(figcaption){margin-top:12px;font-size:15px;color:var(--muted);line-height:1.5}
+.prose :global(table){margin-bottom:28px;border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}
+.prose :global(:is(th,td)){text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+@media(max-width:640px){
+.prose :global(.n4){grid-template-columns:repeat(2,1fr)}
+.prose :global(.screens){gap:6px}
+.prose :global(table){font-size:14px}
+}
+</style>

@@ -15,7 +15,7 @@ The Ghost archive is unchanged in Downloads. A private working extract and detai
 
 ## Editing
 
-`src/pages/index.astro` is the homepage. Lead project pages are in `src/pages/projects/`; guide links are in `src/data/guides.json`. Project articles are in `src/data/posts.json`. Shared styling is in `src/styles/global.css`.
+`src/pages/index.astro` is the homepage. Lead project pages are in `src/pages/projects/`; guide links are in `src/data/guides.json`. The Projects grid and the first three journals on the homepage use `src/data/journals.ts`. The perch. journal lives in `src/pages/projects/perch.md` with its media in `public/projects/perch/`. Imported Ghost articles are in `src/data/posts.json`. Shared styling is in `src/styles/global.css`.
 
 ## Local use
 
