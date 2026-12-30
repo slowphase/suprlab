@@ -26,7 +26,7 @@ const technologies: Record<string, string[]> = {
 // Prepend each new journal here. The homepage uses the first three in this order.
 export const entries = [
   {
-    preview: { title: 'perch.', summary: 'A little Australian creek that follows the weather, with a talking robot called Milo.', position: '12% center' },
+    preview: { title: 'perch.', summary: 'Milo, a talking robot, shares a tiny screen with an Australian creek that mirrors the weather.', position: '12% center' },
     metadata: 'PERCH. / WAVESHARE ESP32-S3',
     title: 'perch. — A little companion for my desk',
     description: 'I built a tiny desk companion with a pixel art creek and a talking robot called Milo on a 1.54-inch Waveshare screen.',

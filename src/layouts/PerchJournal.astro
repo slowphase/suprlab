@@ -4,7 +4,7 @@ const {title,description}=Astro.props.frontmatter;
 ---
 <Layout {title} {description}>
   <div class="wrap">
-    <header class="article-head">
+    <header class="article-head journal-head">
       <a class="eyebrow" href="/projects/">SUPRLAB / PROJECT JOURNALS</a>
       <h1>{title}</h1>
       <p class="mono">WAVESHARE ESP32-S3 · C++ / ESP-IDF / PYTHON</p>
@@ -14,7 +14,6 @@ const {title,description}=Astro.props.frontmatter;
 </Layout>
 <style>
 .prose :global(img.desk){aspect-ratio:1.85;object-fit:cover;object-position:50% 25%}
-.article-head{max-width:940px}
 .mono{font-size:12px;color:var(--muted)}
 .prose :global(figure){margin:32px 0}
 .prose :global(img){display:block;width:100%;margin:0;height:auto;border-radius:6px}
